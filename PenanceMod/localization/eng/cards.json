@@ -250,8 +250,8 @@
   "PENANCEMOD-SETTLING_OLD_SCORES.description": "Draw {Settling-Draw:diff()} cards, automatically play the [gold]Attack[/gold] cards among them and [gold]Exhaust[/gold] them. Repeat this until you draw 2 non-[gold]Attack[/gold] cards, or a total of drawing 10 cards.",
 
   "PENANCEMOD-WAND_ANTIGRAVITY.title": "Arcane Staff - Anti-Gravity Mode",
-  "PENANCEMOD-WAND_ANTIGRAVITY.description": "[gold]Exhaust[/gold] all [gold]Curse[/gold] cards not in the exhaust pile.\nFor each {IfUpgraded:show:card|[gold]Curse[/gold] card} in the exhaust pile, add a random [gold]Wolfpack Curse[/gold] to your discard pile.",
-
+  "PENANCEMOD-WAND_ANTIGRAVITY.description": "[gold]Exhaust[/gold] all [gold]Curse[/gold] cards not in the exhaust pile.\nFor each [gold]Curse[/gold] card in the exhaust pile, add a random {IfUpgraded:show:upgraded |}[gold]Wolfpack Curse[/gold] to your discard pile.",
+    
   "PENANCEMOD-UNYIELD.title": "Unyielding",
   "PENANCEMOD-UNYIELD.description": "Gain {IfUpgraded:show:5X+5|4X+4} [gold]Barrier[/gold].\nGain {IfUpgraded:show:2X+3|X+2} [gold]Judgment[/gold] and [gold]Thorn Aura[/gold].",
 

@@ -249,7 +249,7 @@
   "PENANCEMOD-SETTLING_OLD_SCORES.description": "抽{Settling-Draw:diff()}张牌，自动打出其中的[gold]攻击[/gold]牌并将其[gold]消耗[/gold]。重复此过程，直到抽出2张非[gold]攻击[/gold]牌，或总共通过此法抽出10张牌。",
 
   "PENANCEMOD-WAND_ANTIGRAVITY.title": "秘杖：反重力模式",
-  "PENANCEMOD-WAND_ANTIGRAVITY.description": "[gold]消耗[/gold]所有不在消耗堆中的[gold]诅咒[/gold]牌。\n消耗堆中每有一张{IfUpgraded:show:卡牌|[gold]诅咒[/gold]牌}，将一张随机的[gold]狼群诅咒[/gold]加入你的弃牌堆。",
+  "PENANCEMOD-WAND_ANTIGRAVITY.description": "[gold]消耗[/gold]所有不在消耗堆中的[gold]诅咒[/gold]牌。\n消耗堆中每有一张[gold]诅咒[/gold]牌，将一张随机的{IfUpgraded:show:升级后的|}[gold]狼群诅咒[/gold]加入你的弃牌堆。",
 
   "PENANCEMOD-UNYIELD.title": "不屈",
   "PENANCEMOD-UNYIELD.description": "获得{IfUpgraded:show:5X+5|4X+4}点[gold]屏障[/gold]。\n获得{IfUpgraded:show:2X+3|X+2}点[gold]裁决[/gold]和[gold]荆棘环身[/gold]。",

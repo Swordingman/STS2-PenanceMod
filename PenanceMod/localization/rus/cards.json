@@ -250,7 +250,7 @@
   "PENANCEMOD-SETTLING_OLD_SCORES.description": "Берёт {Settling-Draw:diff()} карт, автоматически разыгрывает среди них [gold]Атаки[/gold] и [gold]Сжигает[/gold] их. Повторяет, пока не возьмёт 2 не-Атаки или суммарно 10 карт.",
 
   "PENANCEMOD-WAND_ANTIGRAVITY.title": "Посох — Режим Антигравитации",
-  "PENANCEMOD-WAND_ANTIGRAVITY.description": "[gold]Сжигает[/gold] все [gold]Проклятия[/gold], не находящиеся в стопке сожжённых.\nЗа каждую {IfUpgraded:show:карту|[gold]Проклятие[/gold]} в стопке сожжённых добавляет случайное [gold]Проклятие Стаи[/gold] в ваш сброс.",
+  "PENANCEMOD-WAND_ANTIGRAVITY.description": "[gold]Сжигает[/gold] все [gold]Проклятия[/gold], не находящиеся в стопке сожжённых.\nЗа каждую карту [gold]Проклятия[/gold] в стопке сожжённых добавляет случайное {IfUpgraded:show:улучшенное |}[gold]Проклятие Стаи[/gold] в ваш сброс.",
 
   "PENANCEMOD-UNYIELD.title": "Непреклонность",
   "PENANCEMOD-UNYIELD.description": "Получает {IfUpgraded:show:5X+5|4X+4} [gold]Барьера[/gold].\nПолучает {IfUpgraded:show:2X+3|X+2} [gold]Правосудия[/gold] и [gold]Тернистой Ауры[/gold].",

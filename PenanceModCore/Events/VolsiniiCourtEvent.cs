@@ -53,8 +53,20 @@ public sealed class VolsiniiCourtEvent : CustomEventModel
 
     private Task Fight()
     {
-        // 实例化具体的遭遇战并传入
-        EnterCombatWithoutExitingEvent(ModelDb.Encounter<VolsiniiCourtEncounter>(), Array.Empty<Reward>(), shouldResumeAfterCombat: true);
+    #if STS2_BETA
+        EnterCombatWithoutExitingEvent(
+            ModelDb.Encounter<VolsiniiCourtEncounter>(),
+            Array.Empty<Reward>(),
+            shouldResumeAfterCombat: true
+        );
+    #else
+        EnterCombatWithoutExitingEvent(
+            ModelDb.Encounter<VolsiniiCourtEncounter>().ToMutable(),
+            Array.Empty<Reward>(),
+            shouldResumeAfterCombat: true
+        );
+    #endif
+
         return Task.CompletedTask;
     }
 

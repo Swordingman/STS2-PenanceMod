@@ -76,35 +76,21 @@ public class WandAntigravity : PenanceBaseCard
             await AudioManager.PlayCustomSfx(audioPath);
         }
 
-
-        // 收集需要消耗的诅咒
         var cursesToExhaust = new List<(CardModel card, bool skipVisuals)>();
-
 
         var handPile = PileType.Hand.GetPile(player);
         var drawPile = PileType.Draw.GetPile(player);
         var discardPile = PileType.Discard.GetPile(player);
 
-
         foreach (var card in handPile.Cards.Where(c => c.Type == CardType.Curse && c != this))
-        {
             cursesToExhaust.Add((card, false));
-        }
-
 
         foreach (var card in drawPile.Cards.Where(c => c.Type == CardType.Curse && c != this))
-        {
             cursesToExhaust.Add((card, true));
-        }
-
 
         foreach (var card in discardPile.Cards.Where(c => c.Type == CardType.Curse && c != this))
-        {
             cursesToExhaust.Add((card, true));
-        }
 
-
-        // 串行 Exhaust，避免多人同步状态分裂
         foreach (var item in cursesToExhaust)
         {
             await CardCmd.Exhaust(
@@ -115,24 +101,10 @@ public class WandAntigravity : PenanceBaseCard
             );
         }
 
+        // 每张本次实际消耗的诅咒生成 1 张狼群诅咒。
+        // 升级后由 WolfCurseHelper 生成升级版狼群诅咒。
+        int targetCount = cursesToExhaust.Count;
 
-        // 按原设计统计 Exhaust 堆数量
-        var exhaustPile = PileType.Exhaust.GetPile(player);
-        int targetCount = 0;
-
-        if (IsUpgraded)
-        {
-            // 升级：每张消耗牌
-            targetCount = exhaustPile.Cards.Count;
-        }
-        else
-        {
-            // 未升级：每张消耗的诅咒
-            targetCount = exhaustPile.Cards.Count(c => c.Type == CardType.Curse);
-        }
-
-
-        // 生成随机狼群诅咒
         for (int i = 0; i < targetCount; i++)
         {
             var randomCurse = WolfCurseHelper.GetRandomWolfCurse(
@@ -141,7 +113,6 @@ public class WandAntigravity : PenanceBaseCard
                 IsUpgraded,
                 typeof(WandAntigravity)
             );
-
 
             var cardNode = await CardPileCmd.AddGeneratedCardToCombat(
                 randomCurse,
