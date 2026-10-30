@@ -40,7 +40,7 @@ public class PenaltyRegression : PenanceBaseCard
             .Targeting(target)
             .Execute(choiceContext);
 
-        // 2. 使自身所有 Debuff 层数减少 1
+        // 2. 自身所有 Debuff 减少 1 层，Sloth 特殊处理为增加 1 层
         var debuffs = creature.Powers
             .Where(p => p.Type == PowerType.Debuff && p.Amount > 0)
             .ToList();
@@ -51,7 +51,8 @@ public class PenaltyRegression : PenanceBaseCard
 
             foreach (var debuff in debuffs)
             {
-                await PowerCmd.ModifyAmount(choiceContext, debuff, -1, creature, this);
+                int change = debuff is MegaCrit.Sts2.Core.Models.Powers.SlothPower ? 1 : -1;
+                await PowerCmd.ModifyAmount(choiceContext, debuff, change, creature, this);
             }
         }
     }

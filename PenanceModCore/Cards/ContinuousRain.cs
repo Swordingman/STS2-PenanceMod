@@ -73,8 +73,12 @@ public class ContinuousRain : PenanceBaseCard
         if (CombatState == null || Owner == null || Owner.Creature == null)
             return;
             
-        var allCreatures = CombatState.Creatures;
         var player = Owner.Creature;
+        
+        var damageTargets = CombatState.Creatures
+            .Where(c => c == player || CombatState.Enemies.Any(e => e == c))
+            .Where(c => c.IsAlive)
+            .ToList();
 
         await AudioManager.PlayCustomSfx(WolfCurseSfx);
         if (PenanceConfig.EnableWolfCurseSpeak)
@@ -96,9 +100,9 @@ public class ContinuousRain : PenanceBaseCard
         VfxCmd.PlayFullScreenInCombat(VfxCmd.giantHorizontalSlashPath, player);
         
         #if STS2_BETA
-        await CreatureCmd.Damage(choiceContext, allCreatures, DynamicVars.Damage.BaseValue, ValueProp.Unpowered, player, this, cardPlay);
+        await CreatureCmd.Damage(choiceContext, damageTargets, DynamicVars.Damage.BaseValue, ValueProp.Unpowered, player, this, cardPlay);
         #else
-        await CreatureCmd.Damage(choiceContext, allCreatures, DynamicVars.Damage.BaseValue, ValueProp.Unpowered, player, this);
+        await CreatureCmd.Damage(choiceContext, damageTargets, DynamicVars.Damage.BaseValue, ValueProp.Unpowered, player, this);
         #endif
         
         await PowerCmd.Apply<VulnerablePower>(choiceContext,player, selfDebuff, player, this);

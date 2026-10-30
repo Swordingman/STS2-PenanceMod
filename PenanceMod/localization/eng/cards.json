@@ -12,7 +12,7 @@
   "PENANCEMOD-AMBUSH_SHADOW.description": "Randomly discard {Ambush-Magic:diff()} cards.\nGain 1 [gold]Intangible[/gold].",
 
   "PENANCEMOD-ART_OF_THE_HIDING_FOX.title": "La Volpe Nascosta",
-  "PENANCEMOD-ART_OF_THE_HIDING_FOX.description": "Skip your turn. Gain {Fox-Magic()} [gold]Strength[/gold], [gold]Judgment[/gold], and [gold]Thorn Aura[/gold]. Gain {Fox-Barrier()} [gold]Barrier[/gold].{IfUpgraded:show:\n[purple][gold]Retain[/gold] your hand and Energy this turn.[/purple]|}",
+  "PENANCEMOD-ART_OF_THE_HIDING_FOX.description": "Skip your turn. Gain {Fox-Magic:diff()} [gold]Strength[/gold], [gold]Judgment[/gold], and [gold]Thorn Aura[/gold]. Gain {Fox-Barrier:diff()} [gold]Barrier[/gold].{IfUpgraded:show:\n[purple][gold]Retain[/gold] your hand and Energy this turn.[/purple]|}",
 
   "PENANCEMOD-ASCETICISM.title": "Asceticism",
   "PENANCEMOD-ASCETICISM.description": "Whenever your [gold]Barrier[/gold] takes damage, gain {Asceticism-Magic:diff()} [gold]Thorn Aura[/gold].",

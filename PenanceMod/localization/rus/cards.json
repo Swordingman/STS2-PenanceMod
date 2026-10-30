@@ -12,7 +12,7 @@
   "PENANCEMOD-AMBUSH_SHADOW.description": "Случайно сбрасывает {Ambush-Magic:diff()} карт.\nДаёт 1 [gold]Непробиваемость[/gold].",
 
   "PENANCEMOD-ART_OF_THE_HIDING_FOX.title": "Искусство Скрытой Лисы",
-  "PENANCEMOD-ART_OF_THE_HIDING_FOX.description": "Пропускает ваш ход. Получает {Fox-Magic()} [gold]Силы[/gold], [gold]Правосудия[/gold] и [gold]Тернистой Ауры[/gold]. Получает {Fox-Barrier()} [gold]Барьера[/gold].{IfUpgraded:show:\n[purple][gold]Задерживает[/gold] вашу руку и энергию в этом ходу.[/purple]|}",
+  "PENANCEMOD-ART_OF_THE_HIDING_FOX.description": "Пропускает ваш ход. Получает {Fox-Magic:diff()} [gold]Силы[/gold], [gold]Правосудия[/gold] и [gold]Тернистой Ауры[/gold]. Получает {Fox-Barrier:diff()} [gold]Барьера[/gold].{IfUpgraded:show:\n[purple][gold]Сохраняет[/gold] вашу руку и энергию в этом ходу.[/purple]|}",
 
   "PENANCEMOD-ASCETICISM.title": "Аскетизм",
   "PENANCEMOD-ASCETICISM.description": "Когда ваш [gold]Барьер[/gold] получает урон, получает {Asceticism-Magic:diff()} [gold]Тернистой Ауры[/gold].",

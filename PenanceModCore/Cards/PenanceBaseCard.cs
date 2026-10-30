@@ -182,10 +182,12 @@ public abstract class PenanceBaseCard : CustomCardModel
     /// 与普通狼群诅咒不同，狐狸通过真正的 PlayCardAction 进入同步队列，
     /// 从而让结束回合发生在正常的出牌 Action 内。
     /// </summary>
-    protected async Task TriggerForFox(PlayerChoiceContext choiceContext, CardModel card, Creature? target = null)
+    protected async Task<bool> TriggerForFox(PlayerChoiceContext choiceContext, CardModel card, Creature? target = null)
     {
-        if (card == null || card.Owner == null || card.Owner.Creature == null || CombatState == null) return;
-        if (CombatManager.Instance.IsOverOrEnding || card.Owner.Creature.IsDead) return;
+        if (card == null || card.Owner == null || card.Owner.Creature == null || CombatState == null) return false;
+        if (CombatManager.Instance.IsOverOrEnding || card.Owner.Creature.IsDead ||
+            card.Pile?.Type != PileType.Hand ||
+            CombatManager.Instance.IsPlayerReadyToEndTurn(card.Owner)) return false;
 
         var player = card.Owner.Creature.Player;
         if (player != null)
@@ -222,7 +224,7 @@ public abstract class PenanceBaseCard : CustomCardModel
 
             await CardCmd.Exhaust(choiceContext, card);
             await carnivalPower.TriggerCarnivalEffect(choiceContext, CombatState);
-            return;
+            return false;
         }
 
         int triggeredCount = GetWolfCursesTriggeredThisTurn();
@@ -238,8 +240,13 @@ public abstract class PenanceBaseCard : CustomCardModel
                 await carnivalPower.TriggerCarnivalEffect(choiceContext, CombatState);
             }
 
-            return;
+            return false;
         }
+
+        // 前面的动画/效果会让出执行权，排队前再次确认卡牌和回合仍然有效。
+        if (CombatManager.Instance.IsOverOrEnding || card.Owner.Creature.IsDead ||
+            card.Pile?.Type != PileType.Hand ||
+            CombatManager.Instance.IsPlayerReadyToEndTurn(card.Owner)) return false;
 
         // 狐狸最关键的区别：
         // 不使用 CardCmd.AutoPlay，因为它会在当前 Draw Hook 内嵌套完成整次出牌。
@@ -251,5 +258,8 @@ public abstract class PenanceBaseCard : CustomCardModel
         // PlayCardAction 属于玩家驱动的网络 Action，只由卡牌 Owner 的客户端请求一次。
         if (LocalContext.IsMe(card.Owner))
             RunManager.Instance.ActionQueueSynchronizer.RequestEnqueue(new PlayCardAction(card, target));
+
+        // 所有客户端都保留本次预约，实际网络请求只由 Owner 发起。
+        return true;
     }
 }

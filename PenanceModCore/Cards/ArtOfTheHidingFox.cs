@@ -1,8 +1,10 @@
 using BaseLib.Abstracts;
 using BaseLib.Extensions;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
@@ -44,22 +46,51 @@ public class ArtOfTheHidingFox : PenanceBaseCard
         [new DynamicVar("Fox-Magic", 3m), new DynamicVar("Fox-Barrier", 25m)];
 
     private bool _retainEnergyOnce;
+    private bool _autoplayReservedThisTurn;
 
-    // 升级后的狐狸进入消耗堆后，仍需要接收下一次能量重置 Hook。
-    public override bool ShouldReceiveCombatHooks => base.ShouldReceiveCombatHooks || _retainEnergyOnce;
+    // 消耗后仍需接收保留能量和清理自动出牌预约的 Hook。
+    public override bool ShouldReceiveCombatHooks =>
+        base.ShouldReceiveCombatHooks || _retainEnergyOnce || _autoplayReservedThisTurn;
 
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        if (card != this) return;
+        if (card != this || Pile?.Type != PileType.Hand || Owner.PlayerCombatState == null) return;
+        if (CombatManager.Instance.IsOverOrEnding || Owner.Creature.IsDead ||
+            CombatManager.Instance.IsPlayerReadyToEndTurn(Owner)) return;
 
-        // 狐狸不再使用普通 TriggerWolfAutoplay。
-        //
-        // TriggerForFox 最终不会直接 CardCmd.AutoPlay，
-        // 而是 enqueue 一个真正的 PlayCardAction。
-        //
-        // 因此这里返回以后，当前抽牌 Hook 可以正常结束，
-        // 狐狸随后作为独立的出牌 Action 进行结算。
-        await TriggerForFox(choiceContext, card);
+        // 狂欢会直接消耗狐狸，不会结束回合，仍允许每张狐狸正常触发。
+        bool reserveAutoplay = Owner.Creature.GetPower<CarnivalMomentPower>() == null &&
+                               GetWolfCursesTriggeredThisTurn() < MaxWolfCursesPerTurn;
+        if (reserveAutoplay)
+        {
+            // 第一张狐狸会结束回合，其余狐狸不要提前移入手动出牌的显示队列。
+            // 预约保留到回合结束，避免抽牌 Hook 中的重入和多张狐狸重复排队。
+            if (Owner.PlayerCombatState.AllCards.OfType<ArtOfTheHidingFox>()
+                .Any(fox => fox._autoplayReservedThisTurn)) return;
+
+            _autoplayReservedThisTurn = true;
+        }
+
+        bool queued = false;
+        try
+        {
+            queued = await TriggerForFox(choiceContext, card);
+        }
+        finally
+        {
+            // 动画期间卡牌可能已被移走，或转入狂欢；未排队时立即释放预约。
+            if (reserveAutoplay && !queued)
+                _autoplayReservedThisTurn = false;
+        }
+    }
+
+    public override Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+        IEnumerable<Creature> creatures)
+    {
+        if (side == CombatSide.Player && creatures.Contains(Owner.Creature))
+            _autoplayReservedThisTurn = false;
+
+        return Task.CompletedTask;
     }
 
     public override bool ShouldPlayerResetEnergy(Player player)
