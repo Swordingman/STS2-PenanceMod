@@ -1,0 +1,15 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://PenanceMod/effects/barriers/BarrierSprite.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://PenanceMod/effects/barriers/BarrierSnowFrames.tres" id="2"]
+[ext_resource type="Shader" path="res://PenanceMod/effects/barriers/barrier_premultiplied.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="Premultiplied"]
+shader = ExtResource("3")
+
+[node name="BarrierSnow2D" type="AnimatedSprite2D"]
+material = SubResource("Premultiplied")
+sprite_frames = ExtResource("2")
+animation = &"loop"
+offset = Vector2(34.0, -99.02857142857147)
+script = ExtResource("1")

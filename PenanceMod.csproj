@@ -26,7 +26,7 @@
     <ExportPresetName>1</ExportPresetName>
 
     <!-- 排除不需要被 Godot/C# 编译的文件，这已经足够了，不需要下面的 Compile Remove -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);.godot\**;Loader\**;PenanceMod.Loader\**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.godot\**;Loader\**;PenanceMod.Loader\**;build\**;tools\**</DefaultItemExcludes>
   
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>

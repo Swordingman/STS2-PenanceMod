@@ -19,6 +19,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Combat;
+using PenanceMod.PenanceModCode.Scripts;
 
 namespace PenanceMod.PenanceModCode.Powers;
 
@@ -131,6 +132,7 @@ public class BarrierPower : CustomPowerModel
 
     private static void PlayBarrierHitEffects(Creature owner)
     {
+        BarrierVfxController.PlayHit(owner);
         SfxCmd.Play("event:/sfx/block_hit");
 
         Node? vfxContainer = owner.GetVfxContainer();

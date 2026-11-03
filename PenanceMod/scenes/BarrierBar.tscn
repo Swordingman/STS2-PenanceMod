@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://PenanceMod/scenes/BarrierBar.cs" id=2]
 
 [node name="BarrierBar" type="Control"]
+z_index = 10
 layout_mode = 3
 anchors_preset = 0
 script = ExtResource("2")

@@ -1,0 +1,116 @@
+{
+  "Default": {
+    "source": "Unity native Animator/ParticleSystem + original GPU program translation",
+    "alpha": "premultiplied emission/attenuation",
+    "default_level": 1,
+    "crop": [
+      114,
+      108,
+      415,
+      459
+    ],
+    "animations": {
+      "loop": {
+        "frames": 112,
+        "visible_frames": 112,
+        "additive_only_pixels": 0
+      },
+      "loop_high": {
+        "frames": 112,
+        "visible_frames": 112,
+        "additive_only_pixels": 1807665
+      },
+      "start": {
+        "frames": 45,
+        "visible_frames": 45,
+        "additive_only_pixels": 7
+      },
+      "hit": {
+        "frames": 30,
+        "visible_frames": 30,
+        "additive_only_pixels": 0
+      },
+      "break": {
+        "frames": 45,
+        "visible_frames": 28,
+        "additive_only_pixels": 195843
+      }
+    }
+  },
+  "Epoque": {
+    "source": "Unity native Animator/ParticleSystem + original GPU program translation",
+    "alpha": "premultiplied emission/attenuation",
+    "default_level": 1,
+    "crop": [
+      103,
+      91,
+      401,
+      456
+    ],
+    "animations": {
+      "loop": {
+        "frames": 112,
+        "visible_frames": 112,
+        "additive_only_pixels": 390653
+      },
+      "loop_high": {
+        "frames": 112,
+        "visible_frames": 112,
+        "additive_only_pixels": 219249
+      },
+      "start": {
+        "frames": 45,
+        "visible_frames": 45,
+        "additive_only_pixels": 153388
+      },
+      "hit": {
+        "frames": 30,
+        "visible_frames": 30,
+        "additive_only_pixels": 105784
+      },
+      "break": {
+        "frames": 45,
+        "visible_frames": 43,
+        "additive_only_pixels": 359635
+      }
+    }
+  },
+  "Snow": {
+    "source": "Unity native Animator/ParticleSystem + original GPU program translation",
+    "alpha": "premultiplied emission/attenuation",
+    "default_level": 1,
+    "crop": [
+      130,
+      108,
+      450,
+      440
+    ],
+    "animations": {
+      "loop": {
+        "frames": 112,
+        "visible_frames": 112,
+        "additive_only_pixels": 2327955
+      },
+      "loop_high": {
+        "frames": 112,
+        "visible_frames": 112,
+        "additive_only_pixels": 2230696
+      },
+      "start": {
+        "frames": 45,
+        "visible_frames": 45,
+        "additive_only_pixels": 841711
+      },
+      "hit": {
+        "frames": 30,
+        "visible_frames": 30,
+        "additive_only_pixels": 624790
+      },
+      "break": {
+        "frames": 45,
+        "visible_frames": 29,
+        "additive_only_pixels": 167941
+      }
+    }
+  }
+}
