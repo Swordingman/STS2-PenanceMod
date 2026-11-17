@@ -16,9 +16,24 @@ public sealed class PenanceConfig : SimpleModConfig
 {
     [ConfigHideInUI]
     public static int CurrentSkinIndex { get; set; } = 0;
-    
+
+    internal static List<int> EnabledChallengeIds { get; } = [];
+
+    // BaseLib saves a List<int> as "(Collection)". Keep the existing key and store the IDs as text.
     [ConfigHideInUI]
-    public static System.Collections.Generic.List<int> EnabledChallenges { get; set; } = new();
+    public static string EnabledChallenges
+    {
+        get => string.Join(",", EnabledChallengeIds);
+        set
+        {
+            EnabledChallengeIds.Clear();
+            foreach (string part in (value ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
+            {
+                if (int.TryParse(part, out int id) && id > 0 && !EnabledChallengeIds.Contains(id))
+                    EnabledChallengeIds.Add(id);
+            }
+        }
+    }
 
     // ===================================
     // 语音设置 (Voice Settings)

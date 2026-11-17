@@ -66,19 +66,7 @@ public class LittleGavel : CustomRelicModel
 
     // =========================================================
     // 格挡被伤害击碎
-    //
-    // 0.108 正式版：
-    // AfterBlockBroken(Creature creature)
-    //
-    // 0.109+ Beta：
-    // AfterBlockBroken(
-    //     PlayerChoiceContext choiceContext,
-    //     Creature target,
-    //     Creature? breaker)
     // =========================================================
-
-#if STS2_BETA
-
     public override async Task AfterBlockBroken(
         PlayerChoiceContext choiceContext,
         Creature target,
@@ -90,19 +78,6 @@ public class LittleGavel : CustomRelicModel
         await TriggerLittleGavel(choiceContext, target);
     }
 
-#else
-
-    public override async Task AfterBlockBroken(Creature creature)
-    {
-        if (Owner?.Creature != creature)
-            return;
-
-        await TriggerLittleGavel(
-            new ThrowingPlayerChoiceContext(),
-            creature);
-    }
-
-#endif
 
     // =========================================================
     // 实际发动小法锤

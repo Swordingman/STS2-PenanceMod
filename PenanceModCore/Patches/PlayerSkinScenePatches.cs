@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Reflection.Emit;
 using System.Threading.Tasks;
 using BaseLib.Utils.NodeFactories;
 using Godot;
@@ -11,6 +12,7 @@ using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Events;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 using MegaCrit.Sts2.Core.Nodes.Events.Custom;
@@ -67,8 +69,8 @@ internal static class PlayerSkinSceneHelper
 #if STS2_BETA
             animationState.SetAnimation("relaxed_loop", true);
 #else
-            MegaTrackEntry? entry =
-                animationState.SetAnimation("relaxed_loop", true);
+            animationState.SetAnimation("relaxed_loop", true);
+            using MegaTrackEntry? entry = animationState.GetCurrent(0);
 
             if (entry != null)
             {
@@ -116,11 +118,8 @@ internal static class FakeMerchantAnimationHelper
 {
     public static void Play(NCreatureVisuals visuals)
     {
-        MegaTrackEntry? entry =
-            TrySetAnimation(visuals, "relaxed_loop");
-
-        if (entry == null)
-            entry = TrySetAnimation(visuals, "idle_loop");
+        using MegaTrackEntry? entry = TrySetAnimation(visuals, "relaxed_loop")
+            ?? TrySetAnimation(visuals, "idle_loop");
 
         if (entry == null)
             return;
@@ -155,7 +154,13 @@ internal static class FakeMerchantAnimationHelper
             visuals.SpineAnimation.SetAnimation(animationName);
             return null;
 #else
-            return visuals.SpineAnimation.SetAnimation(animationName);
+            visuals.SpineAnimation.SetAnimation(animationName);
+            MegaTrackEntry? entry = visuals.SpineAnimation.GetCurrentTrack();
+            if (entry?.GetAnimationName() == animationName)
+                return entry;
+
+            entry?.Dispose();
+            return null;
 #endif
         }
         catch (Exception e)
@@ -258,103 +263,51 @@ internal static class RestSitePlayerSkinPatch
     "AfterRoomIsLoaded")]
 internal static class MerchantPlayerSkinPatch
 {
-    [HarmonyPrefix]
-    private static bool Prefix(
-        List<Player> ____players,
-        Control ____characterContainer,
-        List<NMerchantCharacter> ____playerVisuals)
+    [HarmonyTranspiler]
+    private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
     {
-        Player? localPlayer =
-            LocalContext.GetMe(____players);
+        // Keep the game's placement and room initialization, replacing only model creation.
+        var matcher = new CodeMatcher(instructions).MatchStartForward(
+            CodeMatch.Calls(AccessTools.PropertyGetter(typeof(Player), nameof(Player.Character))),
+            CodeMatch.Calls(AccessTools.PropertyGetter(typeof(CharacterModel), nameof(CharacterModel.MerchantAnimPath))),
+            CodeMatch.Calls(AccessTools.Method(typeof(AssetCache), nameof(AssetCache.GetScene))),
+            new CodeMatch(OpCodes.Ldc_I4_0),
+            new CodeMatch(OpCodes.Conv_I8),
+            CodeMatch.Calls(() => default(PackedScene)!.Instantiate<NMerchantCharacter>(PackedScene.GenEditState.Disabled)));
 
-        if (localPlayer == null)
+        if (matcher.IsInvalid)
         {
-            GD.PushWarning(
-                "[PenanceMod Skin] 商店中未找到本地玩家，" +
-                "使用原版加载逻辑。");
-
-            return true;
+            GD.PushWarning("[PenanceMod Skin] 未找到商店角色加载指令，使用游戏的加载逻辑。");
+            return matcher.InstructionEnumeration();
         }
 
-        ____players.Remove(localPlayer);
-        ____players.Insert(0, localPlayer);
-
-        int rowCount =
-            Mathf.CeilToInt(
-                Mathf.Sqrt(____players.Count));
-
-        for (int row = 0; row < rowCount; row++)
-        {
-            float x = -140f * row;
-
-            for (int column = 0;
-                 column < rowCount;
-                 column++)
-            {
-                int playerIndex =
-                    row * rowCount + column;
-
-                if (playerIndex >= ____players.Count)
-                    break;
-
-                Player player =
-                    ____players[playerIndex];
-
-                NMerchantCharacter character =
-                    CreateMerchantCharacter(player);
-
-                ____characterContainer
-                    .AddChildSafely(character);
-
-                ____characterContainer
-                    .MoveChild(character, 0);
-
-                PlayerSkinSceneHelper
-                    .PlayMerchantLoop(character);
-
-                character.Position =
-                    new Vector2(x, -50f * row);
-
-                if (row > 0)
-                {
-                    character.Modulate =
-                        new Color(0.5f, 0.5f, 0.5f);
-                }
-
-                x -= 275f;
-
-                ____playerVisuals.Add(character);
-            }
-        }
-
-        return false;
+        return matcher
+            .Set(OpCodes.Call, AccessTools.Method(typeof(MerchantPlayerSkinPatch), nameof(CreateMerchantCharacter)))
+            .Advance(1)
+            .RemoveInstructions(5)
+            .InstructionEnumeration();
     }
 
-    private static NMerchantCharacter
-        CreateMerchantCharacter(Player player)
+    private static NMerchantCharacter CreateMerchantCharacter(AssetCache cache, Player player)
     {
-        if (player.Character is not PenanceCharacter)
+        if (player.Character is PenanceCharacter)
         {
-            return PreloadManager.Cache
-                .GetScene(
-                    player.Character.MerchantAnimPath)
-                .Instantiate<NMerchantCharacter>(
-                    PackedScene.GenEditState.Disabled);
+            int skinIndex = PlayerSkinSceneHelper.GetSkin(player);
+            string skinPath = PenanceCharacter.GetMerchantAnimPath(skinIndex);
+            GD.Print($"[PenanceMod Skin] 商店模型：NetId={player.NetId}, Skin={skinIndex}, Path={skinPath}");
+            var character = NodeFactory<NMerchantCharacter>.CreateFromScene(skinPath);
+            character.Ready += () => PlayerSkinSceneHelper.PlayMerchantLoop(character);
+            return character;
         }
 
-        int skinIndex =
-            PlayerSkinSceneHelper.GetSkin(player);
-
-        string path =
-            PenanceCharacter
-                .GetMerchantAnimPath(skinIndex);
-
-        GD.Print(
-            $"[PenanceMod Skin] 商店模型：" +
-            $"NetId={player.NetId}, Skin={skinIndex}, Path={path}");
-
-        return NodeFactory<NMerchantCharacter>
-            .CreateFromScene(path);
+        string path = player.Character.MerchantAnimPath;
+        Resource asset = cache.GetAsset<Resource>(path);
+        return asset switch
+        {
+            PackedScene scene => scene.Instantiate<NMerchantCharacter>(PackedScene.GenEditState.Disabled),
+            Texture2D texture => NodeFactory<NMerchantCharacter>.CreateFromResource(texture),
+            _ => throw new InvalidOperationException($"Unsupported merchant character resource at '{path}'.")
+        };
     }
 }
 

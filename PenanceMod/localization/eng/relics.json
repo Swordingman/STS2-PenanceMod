@@ -1,8 +1,12 @@
 {
+  "SEA_GLASS.PENANCEMOD-PENANCE_MOD.title": "Penance Glass",
+
   "PENANCEMOD-PENANCE_BASIC_RELIC.title": "Penance Badge",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP and [blue]1[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].\nHealing from Potions and Resting is converted into an equal amount of [gold]Barrier[/gold] (stored out of combat).\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP and [blue]1[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].\n{healingRule}\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
   "PENANCEMOD-PENANCE_BASIC_RELIC.flavor": "March forward upon the thorns, carving a path where none existed before.",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "At the start of combat, gain Barrier, Judgment, and Stored Barrier. Non-combat healing is converted into Stored Barrier. At the end of combat, heal based on your remaining Barrier percentage. (Enter the game to view more.)",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "At the start of combat, gain Barrier, Judgment, and Stored Barrier. Healing from potions and resting is usually converted into Barrier. At the end of combat, heal based on your remaining Barrier percentage. (Enter the game to view more.)",
+  "PENANCEMOD-PENANCE_HEALING.conversion": "Healing from [gold]Potions[/gold] and [gold]Resting[/gold] is converted into an equal amount of [gold]Barrier[/gold] (stored outside of combat).",
+  "PENANCEMOD-PENANCE_HEALING.normal": "The Chapter of Penance lets you heal normally from [gold]Potions[/gold] and [gold]Resting[/gold].",
 
   "PENANCEMOD-BLACK_UMBRELLA.title": "Black Umbrella",
   "PENANCEMOD-BLACK_UMBRELLA.description": "Once per combat, when your [gold]Block[/gold] is broken for the first time, apply [blue]{Umbrella-Vuln}[/blue] [gold]Vulnerable[/gold] to the attacker and gain [blue]{Umbrella-Str}[/blue] [gold]Strength[/gold].",
@@ -54,18 +58,37 @@
 
   "PENANCEMOD-THORNY_ROAD.title": "The Thorny Road That Continues",
   "PENANCEMOD-THORNY_ROAD.flavor": "It pricks you constantly, reminding you of the weight of justice.",
-  "PENANCEMOD-THORNY_ROAD.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]30%[/blue] of your Max HP and [blue]3[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].\nWhenever you kill an enemy in combat, store [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP into the relic.\nHealing from [gold]Rest Sites[/gold] and [gold]Potions[/gold] is converted into an equal amount of [gold]Barrier[/gold] (stored into the relic outside of combat).\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
+  "PENANCEMOD-THORNY_ROAD.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]30%[/blue] of your Max HP and [blue]3[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].\nWhenever you kill an enemy in combat, store [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP into the relic.\n{healingRule}\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
+
+  "PENANCEMOD-THORN_AURA_TRIGGER.title": "Thorn Aura Trigger",
+  "PENANCEMOD-THORN_AURA_TRIGGER.description": "During your play phase, right-click this relic to trigger [gold]Thorn Aura[/gold], consuming half its stacks (at least [blue]1[/blue]).",
+  "PENANCEMOD-THORN_AURA_TRIGGER.flavor": "",
+
+  "PENANCEMOD-JUDGEMENT_TRIGGER.title": "Judgment Trigger",
+  "PENANCEMOD-JUDGEMENT_TRIGGER.description": "During your play phase, right-click this relic to spend and store [blue]10%[/blue] of your current [gold]Judgment[/gold] (rounded up). Your next Attack deals extra damage equal to the stored amount and uses up the charge. The charge is lost at the end of combat.",
+  "PENANCEMOD-JUDGEMENT_TRIGGER.flavor": "",
 
   "PENANCEMOD-CHAPTER_OF_PENANCE.title": "Chapter of Penance",
   "PENANCEMOD-CHAPTER_OF_PENANCE.description": "[gold]【Path of Thorns】[/gold]\n{challenges}",
   "PENANCEMOD-CHAPTER_OF_PENANCE.flavor": "The more you bear, the heavier the judgment.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.1": "Your Barrier cap is equal to your Max HP.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.2": "At the start of your turn, Barrier decays by 50%.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.3": "After Thorn Aura triggers, its stacks are reduced by 50%.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.4": "When automatically playing a Wolfpack Curse, lose 1 Energy.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.5": "【Rehearsal Day】 Replaces all basic Strikes and Defends with 20 Court Rehearsals.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.6": "【Beauty and the Wolf】 Your starting deck contains extra Common and Uncommon cards that apply Wolfpack Curses. You also obtain the relic Time of Revelry.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.7": "【Bonk!】 Your starting deck contains extra Common and Uncommon cards that apply Weak. You also obtain the relic Red Mask.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.8": "【Banhammer】 Your starting deck contains Judgment and some cards that grant Strength. You also obtain the relic Vajra.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.9": "【An Apple a Day】 Your starting deck contains extra cards and relics that increase Max HP."
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.1": "Your Barrier cap is equal to your Max HP. Excess Barrier is converted into an equal amount of Block.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.2": "You can now heal. At the start of each of your turns after the first, Barrier decays by 80%. Remaining stacks are rounded up.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.3": "Thorn Aura loses 50% of its stacks when triggered. Gain the Thorn Aura Trigger. Right-click it to trigger Thorn Aura, consuming at least 1 stack.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.4": "When automatically playing a Wolfpack Curse, lose 1 Energy, then add a random Wolfpack Curse to your discard pile.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.5": "Gain the Judgment Trigger. Right-click it to store 10% of your Judgment (rounded up), adding that much damage to your next Attack.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.title": "Rehearsal Day",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.description": "This is more than a rehearsal. It's my life.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1": "【Rehearsal Day】\nReplace Strike ×5 and Defend ×3 with Court Rehearsal ×20.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2.card.title": "Beauty and the Wolf",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2.card.description": "If every Wolfpack Curse played automatically whenever it triggered…",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2": "【Beauty and the Wolf】\nBonus cards: Tooth for Tooth, Family Arbitration, Blood Debt Clause, Syracusan Wolves, Jury Entry\nBonus relics: Time of Revelry",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3.card.title": "Bonk!",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3.card.description": "404040404040…",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3": "【Bonk!】\nBonus cards: Quell, Pending Judgment, Overrule, Silent Wrath\nBonus relics: Red Mask",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4.card.title": "Banhammer",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4.card.description": "80! 80! 80!",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4": "【Banhammer】\nBonus cards: The Trial, A Sip, Upright, Tipping Scales, Silent Wrath\nBonus relics: Vajra",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5.card.title": "An Apple a Day",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5.card.description": "An apple a day keeps the doctor away. Or you could have a dragon fruit, a piece of cheese, or a little wine each day.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5": "【An Apple a Day】\nBonus cards: Weight of Law, Final Verdict\nBonus relics: Syracusan Wine, Dragon Fruit, The Chosen Cheese"
 }

@@ -98,7 +98,11 @@ public sealed class VolsiniiCivilian : CustomPetModel
             var creatureNode = Creature.GetCreatureNode();
             if (creatureNode != null)
             {
+#if STS2_BETA
+                creatureNode.SetIsInteractable(false, changeVisibilityImmediately: true);
+#else
                 creatureNode.ToggleIsInteractable(false);
+#endif
 
                 // 🌟 关键：获取不受布局限制的视觉子节点
                 var visualsNode = creatureNode.GetNodeOrNull<Node2D>("Visuals");

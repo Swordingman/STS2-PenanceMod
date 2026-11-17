@@ -24,18 +24,6 @@ public partial class MainFile
         {
             var assembly = typeof(MainFile).Assembly;
 
-            #if !STS2_BETA
-            /*
-             * Stable 的 ModManager 最初会把 Loader 程序集登记为
-             * PenanceMod 的主程序集。
-             *
-             * 这里注册一个一次性事件处理器。等 ModManager 完成本次
-             * Mod 初始化并触发 OnModDetected 时，再把登记程序集替换为
-             * PenanceMod.Stable.dll。
-             */
-            StableAssemblyRegistration.Install(assembly);
-            #endif
-
             var harmony = new Harmony("PenanceMod");
 
             harmony.PatchAll(assembly);

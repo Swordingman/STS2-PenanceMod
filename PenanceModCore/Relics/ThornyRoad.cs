@@ -68,7 +68,14 @@ public class ThornyRoad : CustomRelicModel
         }
     }
 
-    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature target, bool wasRemovalPrevented, float deathAnimLength)
+    public override Task AfterDeath(
+        PlayerChoiceContext choiceContext,
+        Creature target,
+#if STS2_BETA
+        CardModel? cardSource,
+#endif
+        bool wasRemovalPrevented,
+        float deathAnimLength)
     {
         if (target != Owner.Creature && CombatManager.Instance.IsInProgress)
         {

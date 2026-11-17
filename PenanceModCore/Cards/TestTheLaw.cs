@@ -36,11 +36,7 @@ public class TestTheLaw : PenanceBaseCard
 
         if (damage > 0)
         {
-        #if STS2_BETA
             await CreatureCmd.Damage(choiceContext, creature, damage, ValueProp.Unblockable | ValueProp.Unpowered, this, cardPlay);
-        #else
-            await CreatureCmd.Damage(choiceContext, creature, damage, ValueProp.Unblockable | ValueProp.Unpowered, this);
-        #endif
 
             await ApplyBarrier(creature, damage * 3);
         }

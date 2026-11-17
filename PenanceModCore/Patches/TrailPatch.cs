@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Events;
+using MegaCrit.Sts2.Core.Factories;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Cards;
 using MegaCrit.Sts2.Core.CardSelection;
@@ -132,7 +133,11 @@ namespace PenanceMod.Scripts.Patches
             var owner = __instance.Owner;
             if (owner == null) return;
 
-            var relicToGive = MegaCrit.Sts2.Core.Factories.RelicFactory.PullNextRelicFromFront(owner).ToMutable();
+#if STS2_BETA
+            var relicToGive = RelicFactory.PullNextRelicForRewardFromFront(owner).ToMutable();
+#else
+            var relicToGive = RelicFactory.PullNextRelicFromFront(owner).ToMutable();
+#endif
             await RelicCmd.Obtain(relicToGive, owner);
 
             var cardsToUpgrade = await CardSelectCmd.FromDeckForUpgrade(

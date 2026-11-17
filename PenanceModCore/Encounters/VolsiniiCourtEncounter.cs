@@ -18,6 +18,7 @@ public sealed class VolsiniiCourtEncounter : CustomEncounterModel
 
     public override bool FullyCenterPlayers => true;
 
+    [Obsolete]
     public override string? CustomScenePath =>
         "res://PenanceMod/scenes/VolsiniiCourtEncounter.tscn";
 

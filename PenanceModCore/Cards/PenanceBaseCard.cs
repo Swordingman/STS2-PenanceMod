@@ -1,6 +1,7 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using System.Linq;
@@ -118,17 +119,7 @@ public abstract class PenanceBaseCard : CustomCardModel
         if (card == null || card.Owner == null || card.Owner.Creature == null || CombatState == null) return;
         if (CombatManager.Instance.IsOverOrEnding || card.Owner.Creature.IsDead) return;
 
-        var player = card.Owner.Creature.Player;
-        if (player != null)
-        {
-            var chapterRelic = player.GetRelic<ChapterOfPenance>();
-            
-            // 🌟 挑战 4：狼群诅咒 - 自动释放时消耗 1 点能量
-            if (chapterRelic != null && chapterRelic.HasChallenge(4))
-            {
-                await PlayerCmd.LoseEnergy(1, player);
-            }
-        }
+        await ApplyWolfAutoplayChallenge(card.Owner, CombatState);
 
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", 0.2f);
 
@@ -189,15 +180,7 @@ public abstract class PenanceBaseCard : CustomCardModel
             card.Pile?.Type != PileType.Hand ||
             CombatManager.Instance.IsPlayerReadyToEndTurn(card.Owner)) return false;
 
-        var player = card.Owner.Creature.Player;
-        if (player != null)
-        {
-            var chapterRelic = player.GetRelic<ChapterOfPenance>();
-
-            // 挑战 4：狼群诅咒自动释放时额外消耗 1 点能量。
-            if (chapterRelic != null && chapterRelic.HasChallenge(4))
-                await PlayerCmd.LoseEnergy(1, player);
-        }
+        await ApplyWolfAutoplayChallenge(card.Owner, CombatState);
 
         await CreatureCmd.TriggerAnim(card.Owner.Creature, "Cast", 0.2f);
 
@@ -261,5 +244,15 @@ public abstract class PenanceBaseCard : CustomCardModel
 
         // 所有客户端都保留本次预约，实际网络请求只由 Owner 发起。
         return true;
+    }
+
+    private static async Task ApplyWolfAutoplayChallenge(Player player, ICombatState combatState)
+    {
+        if (player.GetRelic<ChapterOfPenance>()?.HasChallenge(PenanceChallenges.WolfpackCurse) != true) return;
+
+        await PlayerCmd.LoseEnergy(1, player);
+        var curse = WolfCurseHelper.GetRandomWolfCurse(player, combatState);
+        var result = await CardPileCmd.AddGeneratedCardToCombat(curse, PileType.Discard, player);
+        CardCmd.PreviewCardPileAdd(result, 1.5f);
     }
 }

@@ -1,48 +1,22 @@
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Localization;
-using PenanceMod.Scripts.Utils; 
+using MegaCrit.Sts2.Core.Models;
 using PenanceMod.PenanceModCode.Relics;
-using System.Collections.Generic;
+using PenanceMod.Scripts.Utils;
 
 namespace PenanceMod.Patches;
 
 [HarmonyPatch(typeof(RelicModel), "get_DynamicDescription")]
 public static class ChapterOfPenance_Description_Patch
 {
-    static void Postfix(RelicModel __instance, ref LocString __result)
+    static void Postfix(RelicModel __instance, LocString __result)
     {
-        if (__instance is ChapterOfPenance penanceRelic)
-        {
-            LocString baseLoc = new LocString("relics", "PENANCEMOD-CHAPTER_OF_PENANCE.description");
-            string allChallengesText = "";
-            
-            // 🌟 核心判断：数据源的选择
-            List<int> challengesToDisplay = new List<int>();
+        if (__instance is not ChapterOfPenance chapter) return;
 
-            // 修复：读取刚写的 SavedChallenges 字符串
-            if (!string.IsNullOrEmpty(penanceRelic.SavedChallenges))
-            {
-                challengesToDisplay = penanceRelic.GetChallengeList();
-            }
-            else 
-            {
-                challengesToDisplay = PenanceConfig.EnabledChallenges;
-            }
-            
-            foreach (int id in challengesToDisplay)
-            {
-                string key = $"PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.{id}";
-                allChallengesText += "- " + new LocString("relics", key).GetFormattedText() + "\n";
-            }
-
-            if (challengesToDisplay.Count == 0)
-            {
-                allChallengesText = "";
-            }
-
-            baseLoc.Add("challenges", allChallengesText.TrimEnd());
-            __result = baseLoc;
-        }
+        var enabledIds = chapter.IsMutable ? chapter.GetChallengeList() : PenanceConfig.EnabledChallengeIds;
+        var descriptions = PenanceChallenges.Options
+            .Where(option => enabledIds.Contains(option.Id))
+            .Select(option => "- " + new LocString("relics", PenanceChallenges.OptionDescriptionKey(option.TextNumber)).GetFormattedText());
+        __result.Add("challenges", string.Join("\n", descriptions));
     }
 }

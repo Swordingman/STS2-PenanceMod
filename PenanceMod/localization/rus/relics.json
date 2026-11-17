@@ -1,8 +1,12 @@
 {
+  "SEA_GLASS.PENANCEMOD-PENANCE_MOD.title": "Покаянное стеклышко",
+
   "PENANCEMOD-PENANCE_BASIC_RELIC.title": "Знак Покаяния",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP, и [blue]1[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].\nВосстановление от Зелий и Отдыха конвертируется в равное количество [gold]Барьера[/gold] (сохраняется вне боя).\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP, и [blue]1[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].\n{healingRule}\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
   "PENANCEMOD-PENANCE_BASIC_RELIC.flavor": "Иди вперёд по терниям, прокладывая путь там, где его раньше не было.",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "В начале боя получает Барьер, Правосудие и Накопленный Барьер. Внебоеовое лечение превращается в Накопленный Барьер. В конце боя восстанавливает HP в зависимости от процента оставшегося Барьера. (Войдите в игру, чтобы узнать больше.)",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "В начале боя получает Барьер, Правосудие и Накопленный Барьер. Лечение от зелий и отдыха обычно превращается в Барьер. В конце боя восстанавливает HP в зависимости от процента оставшегося Барьера. (Войдите в игру, чтобы узнать больше.)",
+  "PENANCEMOD-PENANCE_HEALING.conversion": "Лечение от [gold]Зелий[/gold] и [gold]Отдыха[/gold] превращается в равное количество [gold]Барьера[/gold] (накапливается вне боя).",
+  "PENANCEMOD-PENANCE_HEALING.normal": "Глава Покаяния позволяет восстанавливать HP с помощью [gold]Зелий[/gold] и [gold]Отдыха[/gold].",
 
   "PENANCEMOD-BLACK_UMBRELLA.title": "Чёрный Зонт",
   "PENANCEMOD-BLACK_UMBRELLA.description": "Один раз за бой, когда ваша [gold]Защита[/gold] впервые пробита, накладывает на атакующего [blue]{Umbrella-Vuln}[/blue] [gold]Уязвимости[/gold] и даёт вам [blue]{Umbrella-Str}[/blue] [gold]Силы[/gold].",
@@ -54,18 +58,37 @@
 
   "PENANCEMOD-THORNY_ROAD.title": "Дорога Терний, Что Продолжается",
   "PENANCEMOD-THORNY_ROAD.flavor": "Она постоянно колет тебя, напоминая о тяжести правосудия.",
-  "PENANCEMOD-THORNY_ROAD.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]30%[/blue] от вашего макс. HP, и [blue]3[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].\nКаждый раз, когда вы убиваете врага в бою, сохраняете в реликвии [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP.\nВосстановление от [gold]Отдыха[/gold] и [gold]Зелий[/gold] конвертируется в равное количество [gold]Барьера[/gold] (сохраняется в реликвии вне боя).\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
+  "PENANCEMOD-THORNY_ROAD.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]30%[/blue] от вашего макс. HP, и [blue]3[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].\nКаждый раз, когда вы убиваете врага в бою, сохраняете в реликвии [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP.\n{healingRule}\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
+
+  "PENANCEMOD-THORN_AURA_TRIGGER.title": "Активатор Тернистой Ауры",
+  "PENANCEMOD-THORN_AURA_TRIGGER.description": "В фазе розыгрыша нажмите на эту реликвию правой кнопкой мыши, чтобы активировать [gold]Тернистую Ауру[/gold] и потратить половину её стаков (минимум [blue]1[/blue]).",
+  "PENANCEMOD-THORN_AURA_TRIGGER.flavor": "",
+
+  "PENANCEMOD-JUDGEMENT_TRIGGER.title": "Активатор Правосудия",
+  "PENANCEMOD-JUDGEMENT_TRIGGER.description": "В фазе розыгрыша нажмите на эту реликвию правой кнопкой мыши, чтобы сохранить в ней [blue]10%[/blue] текущего [gold]Правосудия[/gold] (с округлением вверх). Следующая атака израсходует заряд и нанесёт столько же дополнительного урона. Заряд сбрасывается в конце боя.",
+  "PENANCEMOD-JUDGEMENT_TRIGGER.flavor": "",
 
   "PENANCEMOD-CHAPTER_OF_PENANCE.title": "Глава Покаяния",
   "PENANCEMOD-CHAPTER_OF_PENANCE.description": "[gold]【Тернистый Путь】[/gold]\n{challenges}",
   "PENANCEMOD-CHAPTER_OF_PENANCE.flavor": "Чем больше несёшь, тем тяжелее приговор.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.1": "Лимит Барьера равен вашему макс. HP.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.2": "В начале вашего хода Барьер уменьшается на 50%.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.3": "После срабатывания Тернистой Ауры её стаки уменьшаются на 50%.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.4": "При автоматическом разыгрывании Проклятия Стаи теряет 1 энергию.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.5": "【День Репетиций】 Заменяет все базовые Удары и Защиты на 20 Судебных Репетиций.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.6": "【Волк и Красавица】 Ваша стартовая колода содержит дополнительные Обычные и Необычные карты, накладывающие Проклятие Стаи. Вы также получаете реликвию Время Ликования.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.7": "【Бонк!】 Ваша стартовая колода содержит дополнительные Обычные и Необычные карты, накладывающие Слабость. Вы также получаете реликвию Красная Маска.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.8": "【Банхаммер】 Ваша стартовая колода содержит Правосудие и некоторые карты, дающие Силу. Вы также получаете реликвию Ваджра.",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.9": "【Яблоко в день】 Ваша стартовая колода содержит дополнительные карты и реликвии, увеличивающие макс. HP."
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.1": "Лимит Барьера равен вашему макс. HP. Избыточный Барьер превращается в равное количество Блока.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.2": "Теперь вы можете восстанавливать HP. Начиная со второго хода Барьер уменьшается на 80% в начале каждого вашего хода. Остаток округляется вверх.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.3": "При срабатывании Тернистая Аура теряет 50% стаков. Получите Активатор Тернистой Ауры. Правый клик активирует ауру и тратит минимум 1 стак.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.4": "Когда Проклятие Стаи разыгрывается автоматически, вы теряете 1 Энергию, а затем добавляете случайное Проклятие Стаи в стопку сброса.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.5": "Получите Активатор Правосудия. Правый клик сохраняет 10% Правосудия (с округлением вверх) в виде добавочного урона следующей атаки.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.title": "День Репетиций",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.description": "Это больше, чем репетиция. Это моя жизнь.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1": "【День Репетиций】\nЗаменяет карты «Удар» ×5 и «Защита» ×3 на «Судебная Репетиция» ×20.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2.card.title": "Волк и Красавица",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2.card.description": "Если бы каждое Проклятие Стаи разыгрывалось автоматически при срабатывании…",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2": "【Волк и Красавица】\nДополнительные карты: Зуб за Зуб, Семейный Арбитраж, Статья Кровавого Долга, Сиракузские Волки, Вступление Присяжных\nДополнительные реликвии: Время Ликования",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3.card.title": "Бонк!",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3.card.description": "404040404040…",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3": "【Бонк!】\nДополнительные карты: Подавление, Ожидающий Приговор, Отмена Решения, Молчаливый Гнев\nДополнительные реликвии: Красная маска",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4.card.title": "Банхаммер",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4.card.description": "80! 80! 80!",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4": "【Банхаммер】\nДополнительные карты: Суд, Глоток, Прямота, Чаши Весов, Молчаливый Гнев\nДополнительные реликвии: Ваджра",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5.card.title": "Яблоко в день",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5.card.description": "Как говорится, яблоко в день — и доктор не нужен. А можно каждый день съедать драконий плод или кусочек сыра либо выпивать немного вина.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5": "【Яблоко в день】\nДополнительные карты: Тяжесть Закона, Окончательный Приговор\nДополнительные реликвии: Сиракузское Вино, Драконий плод, Избранный сыр"
 }

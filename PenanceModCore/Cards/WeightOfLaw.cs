@@ -36,11 +36,7 @@ public class WeightOfLaw : PenanceBaseCard
         var selfDamageVar = new DamageVar(6, ValueProp.Unblockable);
         await CreatureCmd.TriggerAnim(creature, "Cast", 0.2f);
 
-        #if STS2_BETA
         await CreatureCmd.Damage(choiceContext, creature, selfDamageVar, this, cardPlay);
-        #else
-        await CreatureCmd.Damage(choiceContext, creature, selfDamageVar, this);
-        #endif
 
         await Cmd.Wait(0.1f);
 

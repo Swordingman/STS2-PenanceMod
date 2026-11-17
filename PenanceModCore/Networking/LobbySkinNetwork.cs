@@ -5,11 +5,7 @@ using MegaCrit.Sts2.Core.Multiplayer.Game;
 using MegaCrit.Sts2.Core.Multiplayer.Game.Lobby;
 using PenanceMod.Scripts.Utils;
 
-#if STS2_BETA
 using LobbyPlayerCompat = MegaCrit.Sts2.Core.Entities.Multiplayer.StartRunLobbyPlayer;
-#else
-using LobbyPlayerCompat = MegaCrit.Sts2.Core.Entities.Multiplayer.LobbyPlayer;
-#endif
 
 namespace PenanceMod.PenanceModCode.Networking;
 

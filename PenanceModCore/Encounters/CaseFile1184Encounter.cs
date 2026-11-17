@@ -12,6 +12,7 @@ public sealed class CaseFile1184Encounter : CustomEncounterModel
     {
     }
 
+    [Obsolete]
     public override string? CustomScenePath =>
         "res://PenanceMod/scenes/CaseFile1184Encounter.tscn";
 

@@ -21,7 +21,7 @@
     <Compile Include="Loader\PenanceModLoader.cs" />
   </ItemGroup>
 
-  <!-- Loader 只引用最老的 Stable API，不引用 BaseLib -->
+  <!-- Loader 使用 Stable 游戏 API -->
   <ItemGroup>
     <Reference Include="sts2">
       <HintPath>$(StableReferenceDir)\sts2.dll</HintPath>

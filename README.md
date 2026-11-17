@@ -98,6 +98,8 @@
 
 本项目通过独立加载器识别当前游戏环境，并加载相应的正式版或测试版实现程序集。
 
+新版公开测试分支需要 BaseLib 3.4.8，并应同时启用随附的 `BaseLibCompatibilityHelper`。使用创意工坊版本时，请停用游戏 `mods` 目录里手动安装的旧版 BaseLib，避免加载到旧副本。 [BaseLib 3.4.8 发布说明](https://github.com/Alchyr/BaseLib-StS2/releases/tag/v3.4.8)
+
 ---
 
 ## 玩家安装

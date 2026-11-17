@@ -10,10 +10,21 @@ namespace PenanceMod.Patches
     [HarmonyPatch(typeof(NCharacterSelectScreen), nameof(NCharacterSelectScreen.SelectCharacter))]
     public class PenanceBasicRelic_SelectScreen_Patch
     {
-        static void Postfix(NCharacterSelectScreen __instance, NCharacterSelectButton charSelectButton, CharacterModel characterModel)
+        static void Postfix(
+            NCharacterSelectScreen __instance,
+#if STS2_BETA
+            NCharacterSelectButton charSelectButton)
+#else
+            NCharacterSelectButton charSelectButton,
+            CharacterModel characterModel)
+#endif
         {
             if (charSelectButton.IsLocked || charSelectButton.IsRandom)
                 return;
+
+#if STS2_BETA
+            var characterModel = charSelectButton.Character;
+#endif
 
             // 使用 Contains 忽略大小写进行匹配，防止游戏底层修改了 ID 字符串格式
             if (characterModel.Id.Entry.Contains("Penance", System.StringComparison.OrdinalIgnoreCase))

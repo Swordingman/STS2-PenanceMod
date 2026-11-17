@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -49,6 +50,10 @@ public class SiracusanWine : CustomRelicModel
 
     public override async Task AfterCurrentHpChanged(Creature creature, decimal delta)
     {
+        // 建筑师结算时的清血也会触发此回调，只在战斗中累计掉血。
+        if (!CombatManager.Instance.IsInProgress)
+            return;
+
         // 只计算遗物持有者自己的 HP 变化。
         if (creature != Owner?.Creature)
             return;

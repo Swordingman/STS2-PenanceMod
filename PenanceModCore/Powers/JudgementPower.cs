@@ -45,11 +45,7 @@ public class JudgementPower : CustomPowerModel
         Flash();
         VfxCmd.PlayOnCreatureCenter(target, VfxCmd.slashPath);
 
-#if STS2_BETA
         await CreatureCmd.Damage(choiceContext, new[] { target }, finalDamage, ValueProp.Unpowered, owner, null, null);
-#else
-        await CreatureCmd.Damage(choiceContext, new[] { target }, finalDamage, ValueProp.Unpowered, owner, null);
-#endif
 
         var revenge = owner.GetPower<CodeOfRevengePower>();
         revenge?.OnJudgementTriggered();

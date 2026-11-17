@@ -33,7 +33,6 @@ public class UnwaveringPower : CustomPowerModel
         return card.Owner.Creature == Owner && card.Type == CardType.Attack;
     }
 
-    #if STS2_BETA
     public override CardLocation ModifyCardPlayResultLocation(CardModel card, bool isAutoPlay, ResourceInfo resources, CardLocation location)
     {
         if (ShouldExhaust(card))
@@ -48,27 +47,12 @@ public class UnwaveringPower : CustomPowerModel
 
         return Task.CompletedTask;
     }
-    #else
-    public override (PileType, CardPilePosition) ModifyCardPlayResultPileTypeAndPosition(CardModel card, bool isAutoPlay, ResourceInfo resources, PileType pileType, CardPilePosition position)
-    {
-        if (!ShouldExhaust(card))
-            return (pileType, position);
-
-        Flash();
-        return (PileType.Exhaust, position);
-    }
-    #endif
 
     // ==========================================
     // 效果 2：受到的伤害减少 30%
     // ==========================================
-    #if STS2_BETA
     public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     { return ModifyDamageMultiplicativeCore(target, amount, props); }
-    #else
-    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
-    { return ModifyDamageMultiplicativeCore(target, amount, props); }
-    #endif
     private decimal ModifyDamageMultiplicativeCore(Creature? target, decimal amount, ValueProp props)
     {
         if (Owner != null &&

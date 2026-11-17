@@ -137,11 +137,11 @@ public class PenanceMod : PlaceholderCharacterModel
                 ModelDb.Card<Resolute>()
             };
 
-            if (PenanceConfig.EnabledChallenges.Contains(5))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.RehearsalDay))
             {
                 customDeck.AddRange(Enumerable.Repeat(ModelDb.Card<CourtRehearsal>(), 20));
             }
-            if (PenanceConfig.EnabledChallenges.Contains(6))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.BeautyAndTheWolf))
             {
                 customDeck.Add(ModelDb.Card<ToothForTooth>());
                 customDeck.Add(ModelDb.Card<FamilyArbitration>());
@@ -149,14 +149,14 @@ public class PenanceMod : PlaceholderCharacterModel
                 customDeck.Add(ModelDb.Card<SyracusanWolves>());
                 customDeck.Add(ModelDb.Card<JuryEntry>());
             }
-            if (PenanceConfig.EnabledChallenges.Contains(7))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.Bonk))
             {
                 customDeck.Add(ModelDb.Card<Quell>());
                 customDeck.Add(ModelDb.Card<PendingJudgment>());
                 customDeck.Add(ModelDb.Card<Overrule>());
                 customDeck.Add(ModelDb.Card<SilenceWrath>());
             }
-            if (PenanceConfig.EnabledChallenges.Contains(8))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.Banhammer))
             {
                 customDeck.Add(ModelDb.Card<TheTrial>());
                 customDeck.Add(ModelDb.Card<ASip>());
@@ -164,14 +164,12 @@ public class PenanceMod : PlaceholderCharacterModel
                 customDeck.Add(ModelDb.Card<TippingScales>());
                 customDeck.Add(ModelDb.Card<SilenceWrath>());
             }
-            if (PenanceConfig.EnabledChallenges.Contains(9))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.AnAppleADay))
             {
                 customDeck.Add(ModelDb.Card<WeightOfLaw>());
                 customDeck.Add(ModelDb.Card<FinalVerdict>());
             }
-            if (
-                !PenanceConfig.EnabledChallenges.Contains(5)
-                )
+            if (!PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.RehearsalDay))
             {
                 customDeck.AddRange(Enumerable.Repeat(ModelDb.Card<StrikePenance>(), 5));
                 customDeck.AddRange(Enumerable.Repeat(ModelDb.Card<DefendPenance>(), 3));
@@ -190,23 +188,23 @@ public class PenanceMod : PlaceholderCharacterModel
             {
                 ModelDb.Relic<PenanceBasicRelic>() 
             };
-            if (PenanceConfig.EnabledChallenges.Count > 0)
+            if (PenanceConfig.EnabledChallengeIds.Count > 0)
             {
                 relics.Add(ModelDb.Relic<ChapterOfPenance>()); 
             }
-            if (PenanceConfig.EnabledChallenges.Contains(6))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.BeautyAndTheWolf))
             {
                 relics.Add(ModelDb.Relic<CarnivalMoment>()); 
             }
-            if (PenanceConfig.EnabledChallenges.Contains(7))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.Bonk))
             {
                 relics.Add(ModelDb.Relic<RedMask>()); 
             }
-            if (PenanceConfig.EnabledChallenges.Contains(8))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.Banhammer))
             {
                 relics.Add(ModelDb.Relic<Vajra>()); 
             }
-            if (PenanceConfig.EnabledChallenges.Contains(9))
+            if (PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.AnAppleADay))
             {
                 relics.Add(ModelDb.Relic<SiracusanWine>());
                 relics.Add(ModelDb.Relic<DragonFruit>());

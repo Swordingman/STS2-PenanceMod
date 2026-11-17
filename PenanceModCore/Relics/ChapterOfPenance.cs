@@ -1,6 +1,7 @@
 using BaseLib.Abstracts;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Entities.Relics;
+using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Saves;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using PenanceMod.PenanceModCode.Character;
@@ -21,6 +22,15 @@ public class ChapterOfPenance : CustomRelicModel
     // 🌟 修复：改用 string 来完美兼容 STS2 的联机与存档序列化
     [SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
     public string SavedChallenges { get; set; } = "";
+
+    internal void GrantChallengeRelics()
+    {
+        var player = Owner;
+        if (HasChallenge(PenanceChallenges.ThornAura) && player.GetRelic<ThornAuraTrigger>() == null)
+            player.AddRelicInternal(ModelDb.Relic<ThornAuraTrigger>().ToMutable(), -1, true);
+        if (HasChallenge(PenanceChallenges.Judgement) && player.GetRelic<JudgementTrigger>() == null)
+            player.AddRelicInternal(ModelDb.Relic<JudgementTrigger>().ToMutable(), -1, true);
+    }
 
     // 辅助方法 1：用于战斗中判断是否包含某个挑战
     public bool HasChallenge(int challengeId)

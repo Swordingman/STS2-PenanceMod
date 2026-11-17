@@ -52,11 +52,7 @@ public class ToothForTooth : PenanceBaseCard
 
         // 1. 失去 2 点生命值
         var selfDamageVar = new DamageVar(2, ValueProp.Unblockable);
-        #if STS2_BETA
         await CreatureCmd.Damage(choiceContext, creature, selfDamageVar, this, cardPlay);
-        #else
-        await CreatureCmd.Damage(choiceContext, creature, selfDamageVar, this);
-        #endif
         await Cmd.Wait(0.1f);
 
         // 2. 造成伤害

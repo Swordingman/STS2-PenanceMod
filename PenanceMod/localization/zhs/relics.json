@@ -1,8 +1,12 @@
 {
+  "SEA_GLASS.PENANCEMOD-PENANCE_MOD.title": "苦修玻璃",
+
   "PENANCEMOD-PENANCE_BASIC_RELIC.title": "斥罪证章",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "战斗开始时，获得[blue]10%[/blue]最大生命值的屏障和[blue]1[/blue]点裁决，并获得所有已储存的屏障。\n来自药物与休息的治疗效果将转化为等量的屏障（非战斗时会储存）。\n战斗结束时，将剩余屏障的[blue]10%[/blue]转化为生命回复。",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "战斗开始时，获得[blue]10%[/blue]最大生命值的屏障和[blue]1[/blue]点裁决，并获得所有已储存的屏障。\n{healingRule}\n战斗结束时，将剩余屏障的[blue]10%[/blue]转化为生命回复。",
   "PENANCEMOD-PENANCE_BASIC_RELIC.flavor": "在荆棘之上前行，开辟以前未有之路。",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "战斗开始获得屏障、裁决及已储存屏障。非战斗治疗转为储存屏障。战斗结束按剩余屏障比例回血。（进入游戏查看更多）",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "战斗开始获得屏障、裁决及已储存屏障。药水与休息的治疗通常转为屏障。战斗结束按剩余屏障比例回血。（进入游戏查看更多）",
+  "PENANCEMOD-PENANCE_HEALING.conversion": "来自[gold]药水[/gold]与[gold]休息[/gold]的治疗会转化为等量[gold]屏障[/gold]（非战斗时会储存）。",
+  "PENANCEMOD-PENANCE_HEALING.normal": "苦修之章允许你从[gold]药水[/gold]与[gold]休息[/gold]中正常恢复生命值。",
 
   "PENANCEMOD-BLACK_UMBRELLA.title": "黑雨伞",
   "PENANCEMOD-BLACK_UMBRELLA.description": "每次战斗中，你的格挡首次被击碎时，给予攻击者[blue]{Umbrella-Vuln}[/blue]层易伤，给予自己[blue]{Umbrella-Str}[/blue]点力量。",
@@ -54,18 +58,37 @@
 
   "PENANCEMOD-THORNY_ROAD.title": "通往未来的荆棘之路",
   "PENANCEMOD-THORNY_ROAD.flavor": "它时刻刺痛着你，提醒着你正义的重量。",
-  "PENANCEMOD-THORNY_ROAD.description": "战斗开始时，获得[blue]30%[/blue]最大生命值的[gold]屏障[/gold]和[blue]3[/blue]层[gold]裁决[/gold]，并获得所有已储存的屏障。\n战斗中每击杀一个敌人，将[blue]10%[/blue]最大生命值的[gold]屏障[/gold]存入遗物。\n[gold]休息处[/gold]与[gold]药水[/gold]恢复的生命值将全部转化为等量[gold]屏障[/gold]（非战斗中则存入遗物）。\n战斗结束时，将剩余[gold]屏障[/gold]的[blue]10%[/blue]转化为生命值。",
+  "PENANCEMOD-THORNY_ROAD.description": "战斗开始时，获得[blue]30%[/blue]最大生命值的[gold]屏障[/gold]和[blue]3[/blue]层[gold]裁决[/gold]，并获得所有已储存的屏障。\n战斗中每击杀一个敌人，将[blue]10%[/blue]最大生命值的[gold]屏障[/gold]存入遗物。\n{healingRule}\n战斗结束时，将剩余[gold]屏障[/gold]的[blue]10%[/blue]转化为生命值。",
+
+  "PENANCEMOD-THORN_AURA_TRIGGER.title": "荆棘环身触发器",
+  "PENANCEMOD-THORN_AURA_TRIGGER.description": "在你的出牌阶段，右击此遗物触发[gold]荆棘环身[/gold]。消耗一半层数，至少消耗[blue]1[/blue]层。",
+  "PENANCEMOD-THORN_AURA_TRIGGER.flavor": "Wow，触发你的荆棘环身！",
+
+  "PENANCEMOD-JUDGEMENT_TRIGGER.title": "裁决触发器",
+  "PENANCEMOD-JUDGEMENT_TRIGGER.description": "在你的出牌阶段，右击此遗物，消耗当前[gold]裁决[/gold]的[blue]10%[/blue]（向上取整）并存入此遗物。你的下次攻击额外造成等同于存储量的伤害，并用尽存储。存储会在战斗结束时清空。",
+  "PENANCEMOD-JUDGEMENT_TRIGGER.flavor": "Wow，触发你的裁决！",
 
   "PENANCEMOD-CHAPTER_OF_PENANCE.title": "苦修之章",
   "PENANCEMOD-CHAPTER_OF_PENANCE.description": "[gold]【荆棘之路】[/gold]\n{challenges}",
   "PENANCEMOD-CHAPTER_OF_PENANCE.flavor": "背负得越多，审判越是沉重。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.1": "屏障的上限等同于你的最大生命值。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.2": "回合开始时，屏障衰减50%。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.3": "荆棘环身在触发后，层数减少50%。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.4": "自动释放狼群诅咒时，能量会减少1。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.5": "【排练日】将所有基础打击和防御替换为20张庭审预演。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.6": "【狼与美女】初始卡组额外携带可以给予狼群诅咒的普通与罕见卡牌，额外获得遗物狂欢时刻。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.7": "【小锤40】初始卡组额外携带可以给予虚弱的普通与罕见卡牌，额外获得遗物红面具。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.8": "【大锤80】初始卡组额外携带审判，以及可以给予力量的部分卡牌，额外获得遗物金刚杵。",
-  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.description.9": "【一天一苹果】初始卡组额外携带可以获得最大生命值的卡牌以及遗物。"
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.1": "屏障的上限等同于你的最大生命值。超出上限的部分会转化为等量的格挡。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.2": "你现在可以被治疗。从你的第二个回合开始，屏障在回合开始时衰减80%（剩余层数向上取整）。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.3": "荆棘环身触发后减少50%层数。获得荆棘环身触发器，右击可主动触发，至少消耗1层。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.4": "自动释放狼群诅咒时，失去1点能量，然后将一张随机的狼群诅咒置入你的弃牌堆。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.5": "获得裁决触发器。右击它存入当前裁决的10%（向上取整），为下次攻击增加等量伤害。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.title": "排练日",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.description": "这不仅仅是一次排练，这是我的人生。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1": "【排练日】\n替换卡牌：打击 ×5、防御 ×3 为 庭审预演 ×20",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2.card.title": "狼与美女",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2.card.description": "如果每次触发狼群诅咒都自动播放……",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.2": "【狼与美女】\n额外获得的卡牌：以牙还牙、家族仲裁、血债条款、叙拉古的狼群、陪审入场\n额外获得的遗物：狂欢时刻",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3.card.title": "小锤40",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3.card.description": "404040404040……",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.3": "【小锤40】\n额外获得的卡牌：镇暴、待命裁定、驳回、沉默之怒\n额外获得的遗物：红面具",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4.card.title": "大锤80",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4.card.description": "80！80！80！",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.4": "【大锤80】\n额外获得的卡牌：审判、小酌一杯、刚正不阿、倾斜天平、沉默之怒\n额外获得的遗物：金刚杵",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5.card.title": "一天一苹果",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5.card.description": "俗话说一天一苹果，医生远离我。你可以选择每天吃一个火龙果，也可以选择每天吃一个芝士，或者每天喝点酒。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.5": "【一天一苹果】\n额外获得的卡牌：律法之重、终审判决\n额外获得的遗物：叙拉古红酒、火龙果、天选芝士"
 }

@@ -15,11 +15,11 @@ using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
 using System.Collections.Generic;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using PenanceMod.PenanceModCode.Relics;
-using MegaCrit.Sts2.Core.Entities.Players;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Combat;
 using PenanceMod.PenanceModCode.Scripts;
+using PenanceMod.Scripts.Utils;
 
 namespace PenanceMod.PenanceModCode.Powers;
 
@@ -220,60 +220,39 @@ public class BarrierPower : CustomPowerModel
         }
     }
 
-    // ==========================================
-    // 挑战1：屏障上限等同于最大生命值
-    // ==========================================
     public override Task AfterPowerAmountChanged(
-        PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource)
+        PlayerChoiceContext choiceContext, PowerModel power, decimal amount, Creature? applier, CardModel? cardSource) =>
+        power == this ? ConvertOverflowToBlock() : Task.CompletedTask;
+
+    internal async Task ConvertOverflowToBlock()
     {
-        if (power != this || Owner == null || !Owner.IsPlayer || Owner.Player == null) return Task.CompletedTask;
+        var owner = Owner;
+        var chapterRelic = owner?.Player?.GetRelic<ChapterOfPenance>();
+        if (owner == null || Amount <= owner.MaxHp || chapterRelic?.HasChallenge(PenanceChallenges.BarrierCap) != true) return;
 
-        var chapterRelic = Owner.Player.GetRelic<ChapterOfPenance>();
-        if (chapterRelic == null || !chapterRelic.HasChallenge(1)) return Task.CompletedTask;
-
-        if (Amount > Owner.MaxHp)
-        {
-            SetAmount(Owner.MaxHp);
-            chapterRelic.Flash();
-        }
-
-        return Task.CompletedTask;
+        int overflow = Amount - owner.MaxHp;
+        SetAmount(owner.MaxHp);
+        chapterRelic.Flash();
+        await CreatureCmd.GainBlock(owner, overflow, ValueProp.Unpowered, null);
     }
 
-    // ==========================================
-    // 挑战2：回合开始时屏障衰减50%
-    // ==========================================
-    public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    public override Task BeforeSideTurnStart(
+        PlayerChoiceContext choiceContext, CombatSide side, IReadOnlyList<Creature> participants, ICombatState combatState)
     {
-        MegaCrit.Sts2.Core.Logging.Log.Info($"[PenanceMod] 回合开始钩子触发了！当前屏障层数: {Amount}");
-
-        if (Owner == null || Owner != player.Creature) return Task.CompletedTask;
-
-        var chapterRelic = player.GetRelic<ChapterOfPenance>();
-
-        if (chapterRelic == null)
-        {
-            MegaCrit.Sts2.Core.Logging.Log.Info("[PenanceMod] 报错：玩家身上找不到苦修之章遗物！");
+        var owner = Owner;
+        if (owner == null || side != owner.Side || !participants.Contains(owner) ||
+            owner.Player?.PlayerCombatState is not { TurnNumber: > 1 } || Amount <= 0)
             return Task.CompletedTask;
-        }
 
-        MegaCrit.Sts2.Core.Logging.Log.Info($"[PenanceMod] 找到遗物。它身上记录的挑战是: '{chapterRelic.SavedChallenges}'");
-
-        if (!chapterRelic.HasChallenge(2))
-        {
-            MegaCrit.Sts2.Core.Logging.Log.Info("[PenanceMod] 没有挑战2，跳过衰减。");
+        var chapterRelic = owner.Player.GetRelic<ChapterOfPenance>();
+        if (chapterRelic?.HasChallenge(PenanceChallenges.HealingAndBarrierDecay) != true)
             return Task.CompletedTask;
-        }
 
-        MegaCrit.Sts2.Core.Logging.Log.Info("[PenanceMod] 判定通过！开始执行 50% 衰减...");
+        int remaining = (int)Math.Ceiling(Amount * 0.2m);
+        if (remaining == Amount) return Task.CompletedTask;
 
-        if (Amount <= 0) return Task.CompletedTask;
-
+        SetAmount(remaining);
         chapterRelic.Flash();
-
-        int decayAmount = Amount / 2;
-        SetAmount(Amount - decayAmount);
-
         return Task.CompletedTask;
     }
 }

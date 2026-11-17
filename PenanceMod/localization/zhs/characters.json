@@ -12,14 +12,25 @@
   "PENANCEMOD-PENANCE_MOD.pronounPossessive": "她的",
   "PENANCEMOD-PENANCE_MOD.pronounSubject": "她",
   "PENANCEMOD-PENANCE_MOD.title": "斥罪",
+  "PENANCEMOD-PENANCE_MOD.shortTitle": "斥罪",
   "PENANCEMOD-PENANCE_MOD.titleObject": "斥罪",
   "PENANCEMOD-PENANCE_MOD.unlockText": "用[pink]{Prerequisite}[/pink]进行一局游戏来解锁这个角色。",
+
   "PENANCEMOD-PENANCE_MOD.skin0": "默认",
   "PENANCEMOD-PENANCE_MOD.skin1": "偶尔醉陶",
   "PENANCEMOD-PENANCE_MOD.skin2": "记叙",
+
   "PENANCEMOD-WOLF_CURSE_LIMITER": "本回合狼群已达上限！",
   "PENANCEMOD-CharacterVoice": "语音语言配置",
   "PENANCEMOD-Voice_Settings": "语音设置",
+
   "PENANCEMOD_CHALLENGE_TOGGLE_BTN": "挑战选项",
-  "PENANCEMOD_CHALLENGE_TITLE": "在这里可以选择附加效果："
+  "PENANCEMOD_CHALLENGE_TITLE": "在这里可以选择附加效果：",
+
+  "PENANCEMOD_DECK_SELECTOR": "起始卡组",
+  "PENANCEMOD_DECK_STANDARD_TITLE": "标准卡组",
+  "PENANCEMOD_DECK_STANDARD_DESCRIPTION": "使用斥罪的常规起始卡组。",
+  "PENANCEMOD_DECK_COMBINED_TITLE": "自定义组合",
+  "PENANCEMOD_DECK_PREVIOUS": "上一套卡组",
+  "PENANCEMOD_DECK_NEXT": "下一套卡组"
 }

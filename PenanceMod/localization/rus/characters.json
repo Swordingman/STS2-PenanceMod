@@ -12,14 +12,25 @@
   "PENANCEMOD-PENANCE_MOD.pronounPossessive": "Её",
   "PENANCEMOD-PENANCE_MOD.pronounSubject": "Она",
   "PENANCEMOD-PENANCE_MOD.title": "Пенанс",
+  "PENANCEMOD-PENANCE_MOD.shortTitle": "Пенанс",
   "PENANCEMOD-PENANCE_MOD.titleObject": "Пенанс",
   "PENANCEMOD-PENANCE_MOD.unlockText": "Сыграйте за [pink]{Prerequisite}[/pink], чтобы разблокировать этого персонажа.",
+
   "PENANCEMOD-PENANCE_MOD.skin0": "Базовая",
   "PENANCEMOD-PENANCE_MOD.skin1": "Легкий Румянец",
   "PENANCEMOD-PENANCE_MOD.skin2": "Пишущая",
+
   "PENANCEMOD-WOLF_CURSE_LIMITER": "Проклятия Стаи достигли лимита в этом ходу!",
   "PENANCEMOD-CharacterVoice": "Конфигурация Озвучки",
   "PENANCEMOD-Voice_Settings": "Настройки Озвучки",
+
   "PENANCEMOD_CHALLENGE_TOGGLE_BTN": "Испытания",
-  "PENANCEMOD_CHALLENGE_TITLE": "Выберите дополнительные эффекты:"
+  "PENANCEMOD_CHALLENGE_TITLE": "Выберите дополнительные эффекты:",
+
+  "PENANCEMOD_DECK_SELECTOR": "Стартовая колода",
+  "PENANCEMOD_DECK_STANDARD_TITLE": "Стандартная колода",
+  "PENANCEMOD_DECK_STANDARD_DESCRIPTION": "Начните с обычной колодой Пенанс.",
+  "PENANCEMOD_DECK_COMBINED_TITLE": "Смешанная колода",
+  "PENANCEMOD_DECK_PREVIOUS": "Предыдущая колода",
+  "PENANCEMOD_DECK_NEXT": "Следующая колода"
 }

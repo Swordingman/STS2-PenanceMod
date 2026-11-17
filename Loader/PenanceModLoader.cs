@@ -82,9 +82,7 @@ public static class PenanceModLoader
             Assembly implementation =
                 LoadImplementation(implementationPath);
 
-            HandleAssemblyAssociation(
-                branch,
-                implementation);
+            ModManager.AssociateAssemblyWithMod(ModId, implementation);
 
             InvokeMainFileInit(implementation);
 
@@ -205,42 +203,6 @@ public static class PenanceModLoader
         return ModLoadContext.LoadFromAssemblyPath(fullPath);
     }
 
-    private static void HandleAssemblyAssociation(
-        ApiBranch branch,
-        Assembly implementation)
-    {
-        if (branch == ApiBranch.Stable)
-        {
-            /*
-             * Stable ModManager 仅记录一个主程序集。
-             * PenanceMod.Stable.dll 会在 MainFile.Init() 中
-             * 自行安装 ReflectionHelper.ModTypes 类型发现桥。
-             *
-             * Loader 不使用 Harmony，也不修改 Mod.assembly。
-             */
-            Console.WriteLine(
-                "[PenanceMod.Loader] Stable 实现将在 "
-                + "MainFile.Init() 中安装类型发现桥，"
-                + "Loader 跳过程序集关联。");
-
-            return;
-        }
-
-        if (TryAssociateWithCurrentMod(implementation))
-        {
-            Console.WriteLine(
-                $"[PenanceMod.Loader] 已将 "
-                + $"{implementation.GetName().Name} "
-                + $"关联到 Mod {ModId}。");
-
-            return;
-        }
-
-        Console.Error.WriteLine(
-            "[PenanceMod.Loader] 警告：未能将 Beta 实现程序集"
-            + $"关联到 {ModId}，将继续初始化。");
-    }
-
     private static Assembly? ResolveDependency(
         AssemblyLoadContext context,
         AssemblyName requestedAssembly)
@@ -349,69 +311,23 @@ public static class PenanceModLoader
 
     private static ApiBranch DetectApiBranch()
     {
-        Assembly sts2Assembly =
-            GetSts2Assembly();
+        // Stable and Beta share the combat hooks, but start a run with different inputs.
+        Type gameType = typeof(ModManager).Assembly.GetType(
+            "MegaCrit.Sts2.Core.Nodes.NGame", throwOnError: true)!;
+        var runMethods = gameType.GetMethods(BindingFlags.Instance | BindingFlags.Public)
+            .Where(method => method.Name == "StartNewSingleplayerRun")
+            .Select(method => method.GetParameters().FirstOrDefault()?.ParameterType.FullName)
+            .ToArray();
 
-        const string attackCommandTypeName =
-            "MegaCrit.Sts2.Core.Commands.Builders.AttackCommand";
-
-        Type attackCommandType =
-            sts2Assembly.GetType(
-                attackCommandTypeName,
-                throwOnError: true)
-            ?? throw new TypeLoadException(
-                $"找不到类型：{attackCommandTypeName}");
-
-        MethodInfo[] fromCardMethods =
-            attackCommandType
-                .GetMethods(
-                    BindingFlags.Instance
-                    | BindingFlags.Static
-                    | BindingFlags.Public
-                    | BindingFlags.NonPublic)
-                .Where(method =>
-                    method.Name == "FromCard")
-                .ToArray();
-
-        bool stableApi =
-            fromCardMethods.Any(
-                method =>
-                {
-                    ParameterInfo[] parameters =
-                        method.GetParameters();
-
-                    return parameters.Length == 1
-                        && parameters[0].ParameterType.Name
-                        == "CardModel";
-                });
-
-        bool betaApi =
-            fromCardMethods.Any(
-                method =>
-                {
-                    ParameterInfo[] parameters =
-                        method.GetParameters();
-
-                    return parameters.Length == 2
-                        && parameters[0].ParameterType.Name
-                        == "CardModel"
-                        && parameters[1].ParameterType.Name
-                        == "CardPlay";
-                });
-
-        Console.WriteLine(
-            $"[PenanceMod.Loader] API 探测结果："
-            + $"Stable={stableApi}，Beta={betaApi}");
-
+        bool stableApi = runMethods.Contains("MegaCrit.Sts2.Core.Models.CharacterModel");
+        bool betaApi = runMethods.Contains("MegaCrit.Sts2.Core.Entities.Players.Player");
         if (stableApi && !betaApi)
             return ApiBranch.Stable;
-
         if (betaApi && !stableApi)
             return ApiBranch.Beta;
 
         throw new NotSupportedException(
-            $"无法判断当前游戏 API："
-            + $"Stable={stableApi}，Beta={betaApi}。");
+            $"无法识别开局 API：Stable={stableApi}，Beta={betaApi}。");
     }
 
     private static void InvokeMainFileInit(
@@ -449,82 +365,6 @@ public static class PenanceModLoader
         catch (TargetInvocationException exception)
         {
             throw exception.InnerException ?? exception;
-        }
-    }
-
-    private static Assembly GetSts2Assembly()
-    {
-        Assembly? assembly =
-            AppDomain.CurrentDomain
-                .GetAssemblies()
-                .FirstOrDefault(
-                    candidate =>
-                        string.Equals(
-                            candidate.GetName().Name,
-                            "sts2",
-                            StringComparison.OrdinalIgnoreCase));
-
-        return assembly
-            ?? throw new InvalidOperationException(
-                "没有找到已经加载的 sts2.dll。");
-    }
-
-    private static bool TryAssociateWithCurrentMod(
-        Assembly implementation)
-    {
-        try
-        {
-            MethodInfo? associateMethod =
-                typeof(ModManager).GetMethod(
-                    "AssociateAssemblyWithMod",
-                    BindingFlags.Public
-                    | BindingFlags.NonPublic
-                    | BindingFlags.Static,
-                    binder: null,
-                    types:
-                    [
-                        typeof(string),
-                        typeof(Assembly)
-                    ],
-                    modifiers: null);
-
-            if (associateMethod == null)
-            {
-                Console.Error.WriteLine(
-                    "[PenanceMod.Loader] 当前 Beta API 不存在 "
-                    + "ModManager.AssociateAssemblyWithMod"
-                    + "(string, Assembly)。");
-
-                return false;
-            }
-
-            associateMethod.Invoke(
-                null,
-                [
-                    ModId,
-                    implementation
-                ]);
-
-            return true;
-        }
-        catch (TargetInvocationException exception)
-        {
-            Exception actualException =
-                exception.InnerException ?? exception;
-
-            Console.Error.WriteLine(
-                "[PenanceMod.Loader] AssociateAssemblyWithMod "
-                + $"调用失败：{actualException}");
-
-            return false;
-        }
-        catch (Exception exception)
-        {
-            Console.Error.WriteLine(
-                "[PenanceMod.Loader] 实现程序集关联失败："
-                + $"{exception}");
-
-            return false;
         }
     }
 

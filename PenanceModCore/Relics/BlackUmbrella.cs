@@ -45,27 +45,6 @@ public class BlackUmbrella : CustomRelicModel
         return Task.CompletedTask;
     }
 
-    private Creature? _pendingAttacker;
-    private PlayerChoiceContext? _pendingChoiceContext;
-
-    public override Task BeforeDamageReceived(
-        PlayerChoiceContext choiceContext,
-        Creature target,
-        decimal amount,
-        ValueProp props,
-        Creature? dealer,
-        CardModel? cardSource)
-    {
-        if (target.Player == Owner && target.Block > 0)
-        {
-            _pendingAttacker = dealer;
-            _pendingChoiceContext = choiceContext;
-        }
-
-        return Task.CompletedTask;
-    }
-
-    #if STS2_BETA
     public override async Task AfterBlockBroken(PlayerChoiceContext choiceContext, Creature target, Creature? breaker)
     {
         if (PenanceMod_TriggeredThisCombat || target.Player != Owner)
@@ -83,32 +62,4 @@ public class BlackUmbrella : CustomRelicModel
 
         await PowerCmd.Apply<StrengthPower>(choiceContext, target, strAmt, target, null);
     }
-    #else
-    public override async Task AfterBlockBroken(Creature creature)
-    {
-        if (PenanceMod_TriggeredThisCombat)
-            return;
-
-        if (creature.Player != Owner)
-            return;
-
-        PenanceMod_TriggeredThisCombat = true;
-        Status = RelicStatus.Disabled;
-        Flash();
-
-        var choiceContext = _pendingChoiceContext ?? new ThrowingPlayerChoiceContext();
-        var attacker = _pendingAttacker;
-
-        int vulnAmt = DynamicVars["Umbrella-Vuln"].IntValue;
-        int strAmt = DynamicVars["Umbrella-Str"].IntValue;
-
-        if (attacker != null)
-            await PowerCmd.Apply<VulnerablePower>(choiceContext, attacker, vulnAmt, creature, null);
-
-        await PowerCmd.Apply<StrengthPower>(choiceContext, creature, strAmt, creature, null);
-
-        _pendingAttacker = null;
-        _pendingChoiceContext = null;
-    }
-    #endif
 }
