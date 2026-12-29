@@ -31,7 +31,9 @@ public class PenanceMod : PlaceholderCharacterModel
     public override CharacterGender Gender => CharacterGender.Feminine;
 
     // 初始血量
-    public override int StartingHp => 65;
+    public override int StartingHp => PenanceConfig.EnabledChallengeIds.Contains(PenanceChallenges.EmpowerStarter)
+        ? 65 * 70 / 100
+        : 65;
 
     // 人物模型tscn路径。要自定义见下。
     public static string GetVisualPath(int skinIndex)
@@ -97,7 +99,7 @@ public class PenanceMod : PlaceholderCharacterModel
     // 地图上的角色标记图标、表情轮盘上的角色头像
     public override string CustomMapMarkerPath => "res://PenanceMod/Icon.svg";
     // 攻击音效
-    public override string CustomAttackSfx => "res://PenanceMod/scenes/audio/p_atk_gavel_n.wav";
+    public override string CustomAttackSfx => Extensions.AudioManager.Gavel;
     // 施法音效
     // public override string CustomCastSfx => null;
     // 死亡音效

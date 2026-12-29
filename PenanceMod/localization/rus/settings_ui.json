@@ -1,0 +1,15 @@
+{
+  "PENANCEMOD-VOICE_SETTINGS.title": "Озвучка и звуковые эффекты",
+
+  "PENANCEMOD-CHARACTER_VOICE.title": "Язык озвучки",
+  "PENANCEMOD-CHARACTER_VOICE.hover.desc": "Выберите язык озвучки Пенанс и Проклятий Стаи.",
+
+  "PENANCEMOD-VOICE_VOLUME.title": "Громкость озвучки",
+  "PENANCEMOD-VOICE_VOLUME.hover.desc": "Громкость реплик при выборе персонажа, гибели и срабатывании Проклятий Стаи. Установите 0, чтобы отключить озвучку.",
+
+  "PENANCEMOD-SFX_VOLUME.title": "Громкость звуковых эффектов",
+  "PENANCEMOD-SFX_VOLUME.hover.desc": "Громкость ударов молотка, попаданий по Барьеру, волчьего воя и других эффектов Пенанс. Установите 0, чтобы отключить их.",
+
+  "PENANCEMOD-ENABLE_WOLF_CURSE_SPEAK.title": "Озвучка Проклятий Стаи",
+  "PENANCEMOD-ENABLE_WOLF_CURSE_SPEAK.hover.desc": "Включает реплики оперативников при срабатывании Проклятий Стаи. Громкость волчьего воя регулируется отдельно."
+}

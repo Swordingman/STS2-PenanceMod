@@ -66,7 +66,9 @@
   <!-- 正常编译后的部署流程 -->
   <Target Name="DeployImplementation"
           AfterTargets="Build"
-          Condition="'$(PENANCE_INSIDE_GODOT_EXPORT)' != '1'">
+          Condition="'$(PENANCE_INSIDE_GODOT_EXPORT)' != '1'
+                  And '$(Configuration)' != 'ExportDebug'
+                  And '$(Configuration)' != 'ExportRelease'">
 
     <PropertyGroup>
       <ModOutputDir>$(Sts2Dir)\mods\PenanceMod</ModOutputDir>
@@ -88,7 +90,9 @@
   <Target Name="ExportAndDeployPck"
           AfterTargets="DeployImplementation"
           Condition="'$(PENANCE_INSIDE_GODOT_EXPORT)' != '1'
-                 And '$(SkipGodotExport)' != 'true'">
+                 And '$(SkipGodotExport)' != 'true'
+                 And '$(Configuration)' != 'ExportDebug'
+                 And '$(Configuration)' != 'ExportRelease'">
 
     <PropertyGroup>
       <ModOutputDir>$(Sts2Dir)\mods\PenanceMod</ModOutputDir>

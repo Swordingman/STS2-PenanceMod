@@ -101,9 +101,8 @@ public class WandAntigravity : PenanceBaseCard
             );
         }
 
-        // 每张本次实际消耗的诅咒生成 1 张狼群诅咒。
-        // 升级后由 WolfCurseHelper 生成升级版狼群诅咒。
-        int targetCount = cursesToExhaust.Count;
+        // 消耗完成后统计整个消耗堆。本牌此时仍在结算中。
+        int targetCount = PileType.Exhaust.GetPile(player).Cards.Count(c => c.Type == CardType.Curse);
 
         for (int i = 0; i < targetCount; i++)
         {

@@ -90,8 +90,7 @@
   "PENANCEMOD-FINALE_CATASTROPHE.description": "Наносит {Finale-Hits:diff()} урона случайным образом среди всех существ (включая вас).{IfUpgraded:show: Теперь шанс попасть по врагам выше!|}",
 
   "PENANCEMOD-FINAL_VERDICT.title": "Окончательный Приговор",
-  "PENANCEMOD-FINAL_VERDICT.description": "Наносит {Damage:diff()} урона (зависит от [gold]Правосудия[/gold]).{DynamicJudgeText}\nЕсли это убивает не-Миниона, получает {Verdict-MaxHp:diff()} макс. HP.",
-  "PENANCEMOD-FINAL_VERDICT.extended_description": "\n[purple](Сейчас получает {amount} дополнительного урона.)[/purple]",
+  "PENANCEMOD-FINAL_VERDICT.description": "Наносит {CalculatedDamage:diff()} урона.\nУрон увеличивается на 1 за каждый ваш уровень [gold]Правосудия[/gold].\nПовышает максимальные ОЗ на {MaxHp:diff()}, если [gold]казнит[/gold] врага.",
 
   "PENANCEMOD-FLAIL_SMASH.title": "Последнее Слово",
   "PENANCEMOD-FLAIL_SMASH.description": "Наносит {Damage:diff()} урона и накладывает 1 [gold]Перемирие[/gold].",
@@ -112,8 +111,7 @@
   "PENANCEMOD-GUILTY_AS_CHARGED.description": "Снимает [gold]Защиту[/gold] с цели.\nНаносит {CalculatedDamage:diff()} урона.\nЗа каждую [gold]Проклятие[/gold] во всех ваших стопках наносит {ExtraDamage:diff()} дополнительного урона.",
 
   "PENANCEMOD-HOUR_OF_RECKONING.title": "Час Расплаты",
-  "PENANCEMOD-HOUR_OF_RECKONING.description": "Наносит {Damage:diff()} урона.{DynamicHpLostText}\nУрон увеличивается на 1 за каждое потерянное HP в этом бою.",
-  "PENANCEMOD-HOUR_OF_RECKONING.extended_description": "\n[purple](Сейчас наносит {amount} дополнительного урона.)[/purple]",
+  "PENANCEMOD-HOUR_OF_RECKONING.description": "Наносит {CalculatedDamage:diff()} урона.\nУрон увеличивается на 1 за каждое потерянное вами HP в этом бою.",
 
   "PENANCEMOD-IMMEDIATE_EXECUTION.title": "Немедленная Казнь",
   "PENANCEMOD-IMMEDIATE_EXECUTION.description": "Получает {Execution-Judge:diff()} [gold]Правосудия[/gold].\nНаносит урон, равный вашему [gold]Правосудию[/gold].",
@@ -125,8 +123,7 @@
   "PENANCEMOD-IRONCLAD_DOCTRINE.description": "В начале вашего хода [gold]тратит[/gold] {Doctrine-Cost:diff()} [gold]Барьера[/gold], чтобы восстановить 3 HP.",
 
   "PENANCEMOD-JOINT_LIABILITY.title": "Совместная Ответственность",
-  "PENANCEMOD-JOINT_LIABILITY.description": "Наносит {Damage:diff()} урона всем врагам.{DynamicJudgeText}\nУрон увеличивается на 1 за каждое ваше [gold]Правосудие[/gold].",
-  "PENANCEMOD-JOINT_LIABILITY.extended_description": "\n[purple](Сейчас наносит {amount} дополнительного урона.)[/purple]",
+  "PENANCEMOD-JOINT_LIABILITY.description": "Наносит {CalculatedDamage:diff()} урона всем врагам.\nУрон увеличивается на 1 за каждый ваш уровень [gold]Правосудия[/gold].",
 
   "PENANCEMOD-JUDGEMENT_BACKLASH.title": "Обратный Удар Правосудия",
   "PENANCEMOD-JUDGEMENT_BACKLASH.description": "Наносит {Damage:diff()} урона. Эффект повторяется за каждые 3 [gold]Правосудия[/gold].",

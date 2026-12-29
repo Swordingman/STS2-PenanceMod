@@ -2,9 +2,10 @@
   "SEA_GLASS.PENANCEMOD-PENANCE_MOD.title": "Покаянное стеклышко",
 
   "PENANCEMOD-PENANCE_BASIC_RELIC.title": "Знак Покаяния",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP, и [blue]1[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].\n{healingRule}\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP, и [blue]1[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].{killRule}\n{healingRule}\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
   "PENANCEMOD-PENANCE_BASIC_RELIC.flavor": "Иди вперёд по терниям, прокладывая путь там, где его раньше не было.",
   "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "В начале боя получает Барьер, Правосудие и Накопленный Барьер. Лечение от зелий и отдыха обычно превращается в Барьер. В конце боя восстанавливает HP в зависимости от процента оставшегося Барьера. (Войдите в игру, чтобы узнать больше.)",
+  "PENANCEMOD-PENANCE_KILL_STORAGE": "Каждый раз, когда вы убиваете врага в бою, сохраняете в реликвии [gold]Барьер[/gold], равный [blue]{percent}%[/blue] от вашего макс. HP.",
   "PENANCEMOD-PENANCE_HEALING.conversion": "Лечение от [gold]Зелий[/gold] и [gold]Отдыха[/gold] превращается в равное количество [gold]Барьера[/gold] (накапливается вне боя).",
   "PENANCEMOD-PENANCE_HEALING.normal": "Глава Покаяния позволяет восстанавливать HP с помощью [gold]Зелий[/gold] и [gold]Отдыха[/gold].",
 
@@ -58,7 +59,7 @@
 
   "PENANCEMOD-THORNY_ROAD.title": "Дорога Терний, Что Продолжается",
   "PENANCEMOD-THORNY_ROAD.flavor": "Она постоянно колет тебя, напоминая о тяжести правосудия.",
-  "PENANCEMOD-THORNY_ROAD.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]30%[/blue] от вашего макс. HP, и [blue]3[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].\nКаждый раз, когда вы убиваете врага в бою, сохраняете в реликвии [gold]Барьер[/gold], равный [blue]10%[/blue] от вашего макс. HP.\n{healingRule}\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
+  "PENANCEMOD-THORNY_ROAD.description": "В начале боя получаете [gold]Барьер[/gold], равный [blue]30%[/blue] от вашего макс. HP, и [blue]3[/blue] [gold]Правосудия[/gold], а также получаете весь накопленный [gold]Барьер[/gold].{killRule}\n{healingRule}\nВ конце боя [blue]10%[/blue] оставшегося [gold]Барьера[/gold] конвертируется в восстановление HP.",
 
   "PENANCEMOD-THORN_AURA_TRIGGER.title": "Активатор Тернистой Ауры",
   "PENANCEMOD-THORN_AURA_TRIGGER.description": "В фазе розыгрыша нажмите на эту реликвию правой кнопкой мыши, чтобы активировать [gold]Тернистую Ауру[/gold] и потратить половину её стаков (минимум [blue]1[/blue]).",
@@ -76,6 +77,7 @@
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.3": "При срабатывании Тернистая Аура теряет 50% стаков. Получите Активатор Тернистой Ауры. Правый клик активирует ауру и тратит минимум 1 стак.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.4": "Когда Проклятие Стаи разыгрывается автоматически, вы теряете 1 Энергию, а затем добавляете случайное Проклятие Стаи в стопку сброса.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.5": "Получите Активатор Правосудия. Правый клик сохраняет 10% Правосудия (с округлением вверх) в виде добавочного урона следующей атаки.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.6": "Начните забег с пониженным на 30% максимумом ОЗ. Когда вы убиваете врага, стартовая реликвия накапливает Барьер в размере 10% от вашего текущего максимума ОЗ до начала следующего боя. Древняя версия реликвии накапливает 20%.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.title": "День Репетиций",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.description": "Это больше, чем репетиция. Это моя жизнь.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1": "【День Репетиций】\nЗаменяет карты «Удар» ×5 и «Защита» ×3 на «Судебная Репетиция» ×20.",

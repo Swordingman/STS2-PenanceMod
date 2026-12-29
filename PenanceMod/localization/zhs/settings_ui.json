@@ -1,0 +1,15 @@
+{
+  "PENANCEMOD-VOICE_SETTINGS.title": "语音与音效",
+
+  "PENANCEMOD-CHARACTER_VOICE.title": "语音语言",
+  "PENANCEMOD-CHARACTER_VOICE.hover.desc": "选择斥罪和狼群诅咒的语音语言。",
+
+  "PENANCEMOD-VOICE_VOLUME.title": "角色语音音量",
+  "PENANCEMOD-VOICE_VOLUME.hover.desc": "调整斥罪的选人、死亡和狼群诅咒语音。设为 0 可静音。",
+
+  "PENANCEMOD-SFX_VOLUME.title": "角色音效音量",
+  "PENANCEMOD-SFX_VOLUME.hover.desc": "调整法槌、屏障、狼嚎等音效。设为 0 可静音。",
+
+  "PENANCEMOD-ENABLE_WOLF_CURSE_SPEAK.title": "狼群诅咒语音",
+  "PENANCEMOD-ENABLE_WOLF_CURSE_SPEAK.hover.desc": "控制狼群诅咒触发时的干员台词，保留狼嚎音效。"
+}

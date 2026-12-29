@@ -1,4 +1,5 @@
 using PenanceMod.PenanceModCode.Character;
+using PenanceMod.PenanceModCode.Extensions;
 using BaseLib.Utils;
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
@@ -38,7 +39,7 @@ public class Purge : PenanceBaseCard
 		if (combatState == null)
 			return;
 			
-		SfxCmd.Play("event:/sfx/characters/ironclad/ironclad_whirlwind");
+		AudioManager.PlayGameSfx("event:/sfx/characters/ironclad/ironclad_whirlwind");
 
 		// 1. 执行群体攻击
 		var attackCommand = await DamageCmd.Attack(DynamicVars.Damage.BaseValue)

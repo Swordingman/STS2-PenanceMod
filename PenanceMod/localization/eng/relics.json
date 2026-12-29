@@ -2,9 +2,10 @@
   "SEA_GLASS.PENANCEMOD-PENANCE_MOD.title": "Penance Glass",
 
   "PENANCEMOD-PENANCE_BASIC_RELIC.title": "Penance Badge",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP and [blue]1[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].\n{healingRule}\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP and [blue]1[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].{killRule}\n{healingRule}\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
   "PENANCEMOD-PENANCE_BASIC_RELIC.flavor": "March forward upon the thorns, carving a path where none existed before.",
   "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "At the start of combat, gain Barrier, Judgment, and Stored Barrier. Healing from potions and resting is usually converted into Barrier. At the end of combat, heal based on your remaining Barrier percentage. (Enter the game to view more.)",
+  "PENANCEMOD-PENANCE_KILL_STORAGE": "Whenever you kill an enemy in combat, store [gold]Barrier[/gold] equal to [blue]{percent}%[/blue] of your Max HP into the relic.",
   "PENANCEMOD-PENANCE_HEALING.conversion": "Healing from [gold]Potions[/gold] and [gold]Resting[/gold] is converted into an equal amount of [gold]Barrier[/gold] (stored outside of combat).",
   "PENANCEMOD-PENANCE_HEALING.normal": "The Chapter of Penance lets you heal normally from [gold]Potions[/gold] and [gold]Resting[/gold].",
 
@@ -58,7 +59,7 @@
 
   "PENANCEMOD-THORNY_ROAD.title": "The Thorny Road That Continues",
   "PENANCEMOD-THORNY_ROAD.flavor": "It pricks you constantly, reminding you of the weight of justice.",
-  "PENANCEMOD-THORNY_ROAD.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]30%[/blue] of your Max HP and [blue]3[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].\nWhenever you kill an enemy in combat, store [gold]Barrier[/gold] equal to [blue]10%[/blue] of your Max HP into the relic.\n{healingRule}\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
+  "PENANCEMOD-THORNY_ROAD.description": "At the start of combat, gain [gold]Barrier[/gold] equal to [blue]30%[/blue] of your Max HP and [blue]3[/blue] [gold]Judgment[/gold], and gain all stored [gold]Barrier[/gold].{killRule}\n{healingRule}\nAt the end of combat, convert [blue]10%[/blue] of your remaining [gold]Barrier[/gold] into HP healing.",
 
   "PENANCEMOD-THORN_AURA_TRIGGER.title": "Thorn Aura Trigger",
   "PENANCEMOD-THORN_AURA_TRIGGER.description": "During your play phase, right-click this relic to trigger [gold]Thorn Aura[/gold], consuming half its stacks (at least [blue]1[/blue]).",
@@ -76,6 +77,7 @@
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.3": "Thorn Aura loses 50% of its stacks when triggered. Gain the Thorn Aura Trigger. Right-click it to trigger Thorn Aura, consuming at least 1 stack.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.4": "When automatically playing a Wolfpack Curse, lose 1 Energy, then add a random Wolfpack Curse to your discard pile.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.5": "Gain the Judgment Trigger. Right-click it to store 10% of your Judgment (rounded up), adding that much damage to your next Attack.",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.6": "Start with 30% less Max HP. Whenever you kill an enemy, your starter relic stores Barrier equal to 10% of your current Max HP for the start of your next combat. Its Ancient upgrade stores 20% instead.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.title": "Rehearsal Day",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.description": "This is more than a rehearsal. It's my life.",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1": "【Rehearsal Day】\nReplace Strike ×5 and Defend ×3 with Court Rehearsal ×20.",

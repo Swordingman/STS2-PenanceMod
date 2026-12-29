@@ -1,0 +1,15 @@
+{
+  "PENANCEMOD-VOICE_SETTINGS.title": "Voice and Sound Effects",
+
+  "PENANCEMOD-CHARACTER_VOICE.title": "Voice Language",
+  "PENANCEMOD-CHARACTER_VOICE.hover.desc": "Choose the voice language for Penance and Wolfpack Curses.",
+
+  "PENANCEMOD-VOICE_VOLUME.title": "Voice Volume",
+  "PENANCEMOD-VOICE_VOLUME.hover.desc": "Adjust the volume of character selection, death and Wolfpack Curse voice lines. Set to 0 to mute.",
+
+  "PENANCEMOD-SFX_VOLUME.title": "Sound Effects Volume",
+  "PENANCEMOD-SFX_VOLUME.hover.desc": "Adjust the volume of the gavel, Barrier hits, wolf howls and other Penance effects. Set to 0 to mute.",
+
+  "PENANCEMOD-ENABLE_WOLF_CURSE_SPEAK.title": "Wolfpack Curse Voices",
+  "PENANCEMOD-ENABLE_WOLF_CURSE_SPEAK.hover.desc": "Toggle operator voice lines when Wolfpack Curses trigger. Wolf howls use the sound effects volume."
+}

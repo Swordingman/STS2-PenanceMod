@@ -7,6 +7,10 @@ using MegaCrit.Sts2.Core.Saves.Runs;
 using PenanceMod.PenanceModCode.Character;
 using PenanceMod.Scripts.Utils;
 using System.Collections.Generic;
+using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.ValueProps;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 
 namespace PenanceMod.PenanceModCode.Relics;
 
@@ -22,6 +26,46 @@ public class ChapterOfPenance : CustomRelicModel
     // 🌟 修复：改用 string 来完美兼容 STS2 的联机与存档序列化
     [SavedProperty(SerializationCondition.SaveIfNotTypeDefault)]
     public string SavedChallenges { get; set; } = "";
+
+    private HashSet<Creature>? _lethalHits;
+
+    public override Task AfterDamageGiven(PlayerChoiceContext choiceContext, Creature? dealer,
+        DamageResult result, ValueProp props, Creature target, CardModel? cardSource)
+    {
+        if (result.WasTargetKilled && result.Receiver.Side == CombatSide.Enemy &&
+            HasChallenge(PenanceChallenges.EmpowerStarter) &&
+            (dealer == Owner.Creature || dealer?.PetOwner == Owner || cardSource?.Owner == Owner))
+            (_lethalHits ??= []).Add(result.Receiver);
+
+        return Task.CompletedTask;
+    }
+
+    public override Task AfterDeath(PlayerChoiceContext choiceContext, Creature target,
+#if STS2_BETA
+        CardModel? cardSource,
+#endif
+        bool wasRemovalPrevented, float deathAnimLength)
+    {
+        bool ownerKill = _lethalHits?.Remove(target) == true;
+        if (wasRemovalPrevented || target.Side != CombatSide.Enemy || !HasChallenge(PenanceChallenges.EmpowerStarter))
+            return Task.CompletedTask;
+#if STS2_BETA
+        ownerKill |= cardSource?.Owner == Owner;
+#endif
+        if (!ownerKill) return Task.CompletedTask;
+
+        if (Owner.GetRelic<ThornyRoad>() is { } ancient)
+        {
+            ancient.Flash();
+            ancient.AddStoredHeal(Owner.Creature.MaxHp / 5);
+        }
+        else if (Owner.GetRelic<PenanceBasicRelic>() is { } starter)
+        {
+            starter.Flash();
+            starter.AddStoredHeal(Owner.Creature.MaxHp / 10);
+        }
+        return Task.CompletedTask;
+    }
 
     internal void GrantChallengeRelics()
     {

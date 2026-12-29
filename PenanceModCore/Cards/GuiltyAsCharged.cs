@@ -63,10 +63,7 @@ public class GuiltyAsCharged : PenanceBaseCard
             await Cmd.Wait(0.1f); 
         }
 
-        // 🌟 抓取引擎算好的最终伤害
-        int finalDamage = DynamicVars["CalculatedDamage"].IntValue;
-
-        await DamageCmd.Attack(finalDamage)
+        await DamageCmd.Attack(DynamicVars.CalculatedDamage)
             .FromCardCompatibility(this, cardPlay)
             .Targeting(target)
             .WithHitFx(VfxCmd.heavyBluntPath)

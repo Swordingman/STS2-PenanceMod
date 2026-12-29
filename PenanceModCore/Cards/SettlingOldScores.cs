@@ -64,10 +64,8 @@ public class SettlingOldScores : PenanceBaseCard
         {
             string audioPath = PenanceConfig.CharacterVoice switch
             {
-                VoiceLanguage.EN => "res://PenanceMod/scenes/audio/settingoldscores_en.wav",
                 VoiceLanguage.JP => "res://PenanceMod/scenes/audio/settingoldscores_jp.wav",
-                VoiceLanguage.KR => "res://PenanceMod/scenes/audio/settingoldscores_cn.wav",
-                VoiceLanguage.IT => "res://PenanceMod/scenes/audio/settingoldscores_cn.wav",
+                VoiceLanguage.IT => "res://PenanceMod/scenes/audio/settingoldscores_it.wav",
                 _ => "res://PenanceMod/scenes/audio/settingoldscores_cn.wav",
             };
             await AudioManager.PlayCustomSfx(audioPath);    

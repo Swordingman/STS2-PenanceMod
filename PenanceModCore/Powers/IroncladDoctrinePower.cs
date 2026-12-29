@@ -14,6 +14,7 @@ namespace PenanceMod.PenanceModCode.Powers;
 
 public class IroncladDoctrinePower : CustomPowerModel
 {
+    internal const int BarrierPerCopy = 8;
     private const int BaseHealAmount = 3;
 
     public override PowerType Type =>
@@ -38,8 +39,8 @@ public class IroncladDoctrinePower : CustomPowerModel
     private IntVar HealAmountVar =>
         (IntVar)DynamicVars["HealAmount"];
 
-    public int HealAmount =>
-        HealAmountVar.IntValue;
+    // 层数显示的是屏障总消耗，每 8 点对应一份治疗。
+    public int HealAmount => Amount / BarrierPerCopy * BaseHealAmount;
 
     public override Task AfterPowerAmountChanged(
         PlayerChoiceContext choiceContext,
@@ -51,21 +52,7 @@ public class IroncladDoctrinePower : CustomPowerModel
         if (!ReferenceEquals(power, this))
             return Task.CompletedTask;
 
-        /*
-         * 此回调执行时，能力的 Amount 已经完成更新。
-         *
-         * 1 层能力恢复 3 点
-         * 2 层能力恢复 6 点
-         * 3 层能力恢复 9 点
-         */
-        HealAmountVar.BaseValue =
-            BaseHealAmount * Amount;
-
-        /*
-         * Amount 本身变化时已经触发过一次 UI 更新，
-         * 但当时 HealAmount 可能尚未同步。
-         * 再通知一次，确保已打开的能力提示刷新。
-         */
+        HealAmountVar.BaseValue = HealAmount;
         InvokeDisplayAmountChanged();
 
         return Task.CompletedTask;
@@ -81,7 +68,8 @@ public class IroncladDoctrinePower : CustomPowerModel
         BarrierPower? barrier =
             Owner.GetPower<BarrierPower>();
 
-        if (barrier == null || barrier.Amount < Amount)
+        int heal = HealAmount;
+        if (heal <= 0 || barrier == null || barrier.Amount < Amount)
             return;
 
         Flash();
@@ -102,7 +90,7 @@ public class IroncladDoctrinePower : CustomPowerModel
 
         await CreatureCmd.Heal(
             Owner,
-            HealAmount,
+            heal,
             true);
     }
 }

@@ -15,6 +15,7 @@ internal static class PenanceChallenges
     public const int Banhammer = 8;
     public const int AnAppleADay = 9;
     public const int Judgement = 10;
+    public const int EmpowerStarter = 11;
 
     public static IReadOnlyList<(int Id, int TextNumber)> Options { get; } =
     [
@@ -22,7 +23,8 @@ internal static class PenanceChallenges
         (HealingAndBarrierDecay, 2),
         (ThornAura, 3),
         (WolfpackCurse, 4),
-        (Judgement, 5)
+        (Judgement, 5),
+        (EmpowerStarter, 6)
     ];
 
     public static IReadOnlyList<(int Id, int TextNumber, string Portrait)> Presets { get; } =

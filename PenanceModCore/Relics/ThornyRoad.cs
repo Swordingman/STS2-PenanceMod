@@ -12,6 +12,7 @@ using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Saves.Runs;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Rooms;
+using PenanceMod.Scripts.Utils;
 
 namespace PenanceMod.PenanceModCode.Relics;
 
@@ -77,6 +78,8 @@ public class ThornyRoad : CustomRelicModel
         bool wasRemovalPrevented,
         float deathAnimLength)
     {
+        if (Owner.GetRelic<ChapterOfPenance>()?.HasChallenge(PenanceChallenges.EmpowerStarter) == true)
+            return Task.CompletedTask;
         if (target != Owner.Creature && CombatManager.Instance.IsInProgress)
         {
             Flash(); 

@@ -33,19 +33,19 @@ public static class CarnivalVfxHelper
             if (playerCreature != null)
             {
                 VfxCmd.PlayOnCreatureCenter(playerCreature, VfxCmd.lightningPath);
-                SfxCmd.Play("res://debug_audio/lightning_orb_evoke.mp3");
+                AudioManager.PlayGameSfx("res://debug_audio/lightning_orb_evoke.mp3");
             }
             await Cmd.Wait(0.2f, false);
             
             if (combatState != null)
             {
                 VfxCmd.PlayOnSide(CombatSide.Enemy, VfxCmd.lightningPath, combatState);
-                SfxCmd.Play("res://debug_audio/lightning_orb_evoke.mp3");
+                AudioManager.PlayGameSfx("res://debug_audio/lightning_orb_evoke.mp3");
             }
             await Cmd.Wait(0.35f, false);
 
             // --- 演出阶段 3：爆发特效 ---
-            await AudioManager.PlayCustomSfx("res://PenanceMod/scenes/audio/trigger_wolfcurse.wav");
+            await AudioManager.PlayCustomSfx(AudioManager.WolfHowl);
             VfxCmd.PlayFullScreenInCombat(VfxCmd.adrenalinePath, null);
         }
         finally

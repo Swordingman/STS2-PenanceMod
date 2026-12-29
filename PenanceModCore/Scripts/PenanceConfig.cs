@@ -42,8 +42,12 @@ public sealed class PenanceConfig : SimpleModConfig
     [ConfigHoverTip] 
     public static VoiceLanguage CharacterVoice { get; set; } = VoiceLanguage.CN; 
 
-    // 添加这一行：干员语音开关
-    // 因为在同一个 ConfigSection 下，UI 里它们会挨在一起
+    [ConfigSlider(0, 100, 1, Format = "{0:0}%")]
+    public static int VoiceVolume { get; set; } = 100;
+
+    [ConfigSlider(0, 100, 1, Format = "{0:0}%")]
+    public static int SfxVolume { get; set; } = 100;
+
     [ConfigHoverTip]
     public static bool EnableWolfCurseSpeak { get; set; } = true; 
 }

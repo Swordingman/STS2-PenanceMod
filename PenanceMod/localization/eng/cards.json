@@ -90,8 +90,7 @@
   "PENANCEMOD-FINALE_CATASTROPHE.description": "Deal {Finale-Hits:diff()} damage randomly distributed among ALL characters (including you).{IfUpgraded:show: Now has a higher chance to hit enemies!|}",
 
   "PENANCEMOD-FINAL_VERDICT.title": "Final Verdict",
-  "PENANCEMOD-FINAL_VERDICT.description": "Deal {Damage:diff()} damage (affected by [gold]Judgment[/gold]).{DynamicJudgeText}\nIf this kills a non-Minion enemy, gain {Verdict-MaxHp:diff()} Max HP.",
-  "PENANCEMOD-FINAL_VERDICT.extended_description": "\n[purple](Currently gaining {amount} bonus damage.)[/purple]",
+  "PENANCEMOD-FINAL_VERDICT.description": "Deal {CalculatedDamage:diff()} damage.\nDamage is increased by 1 for each [gold]Judgment[/gold] you have.\nIf [gold]Fatal[/gold], raise your Max HP by {MaxHp:diff()}.",
 
   "PENANCEMOD-FLAIL_SMASH.title": "Last Word",
   "PENANCEMOD-FLAIL_SMASH.description": "Deal {Damage:diff()} damage and apply 1 [gold]Armistice[/gold].",
@@ -112,8 +111,7 @@
   "PENANCEMOD-GUILTY_AS_CHARGED.description": "Remove the target's [gold]Block[/gold].\nDeal {CalculatedDamage:diff()} damage.\nFor each [gold]Curse[/gold] card in all your piles, deal {ExtraDamage:diff()} additional damage.",
 
   "PENANCEMOD-HOUR_OF_RECKONING.title": "Hour of Reckoning",
-  "PENANCEMOD-HOUR_OF_RECKONING.description": "Deal {Damage:diff()} damage.{DynamicHpLostText}\nDamage is increased by 1 for each HP you have lost this combat.",
-  "PENANCEMOD-HOUR_OF_RECKONING.extended_description": "\n[purple](Currently dealing {amount} additional damage.)[/purple]",
+  "PENANCEMOD-HOUR_OF_RECKONING.description": "Deal {CalculatedDamage:diff()} damage.\nDamage is increased by 1 for each HP you have lost this combat.",
 
   "PENANCEMOD-IMMEDIATE_EXECUTION.title": "Immediate Execution",
   "PENANCEMOD-IMMEDIATE_EXECUTION.description": "Gain {Execution-Judge:diff()} [gold]Judgment[/gold].\nDeal damage equal to your [gold]Judgment[/gold].",
@@ -125,8 +123,7 @@
   "PENANCEMOD-IRONCLAD_DOCTRINE.description": "At the start of your turn, [gold]Consume[/gold] {Doctrine-Cost:diff()} [gold]Barrier[/gold] to heal 3 HP.",
 
   "PENANCEMOD-JOINT_LIABILITY.title": "Joint Liability",
-  "PENANCEMOD-JOINT_LIABILITY.description": "Deal {Damage:diff()} damage to ALL enemies.{DynamicJudgeText}\nDamage is increased by 1 for each [gold]Judgment[/gold] you have.",
-  "PENANCEMOD-JOINT_LIABILITY.extended_description": "\n[purple](Currently dealing {amount} additional damage.)[/purple]",
+  "PENANCEMOD-JOINT_LIABILITY.description": "Deal {CalculatedDamage:diff()} damage to ALL enemies.\nDamage is increased by 1 for each [gold]Judgment[/gold] you have.",
 
   "PENANCEMOD-JUDGEMENT_BACKLASH.title": "Judgment Backlash",
   "PENANCEMOD-JUDGEMENT_BACKLASH.description": "Deal {Damage:diff()} damage. Trigger this effect again for every 3 [gold]Judgment[/gold] you have.",

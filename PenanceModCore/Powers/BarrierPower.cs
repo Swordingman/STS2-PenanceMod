@@ -19,6 +19,7 @@ using System.Linq;
 using System.Runtime.CompilerServices;
 using MegaCrit.Sts2.Core.Combat;
 using PenanceMod.PenanceModCode.Scripts;
+using PenanceMod.PenanceModCode.Extensions;
 using PenanceMod.Scripts.Utils;
 
 namespace PenanceMod.PenanceModCode.Powers;
@@ -34,9 +35,7 @@ public class BarrierPower : CustomPowerModel
     private bool _pendingBarrierBroken = false;
 
     // ModifyHpLostBeforeOstyLate 只能做纯计算。
-    // 真正的伤害管线会紧接着调用 AfterModifyingHpLostBeforeOsty，
-    // 而 UI / Forecast 可以只调用 Modify 阶段进行预览。
-    // 因此把计算结果暂存在这里，等提交阶段再真正修改屏障。
+    // UI / Forecast 也会调用这个钩子。只有实际伤害结算才提交吸收结果。
     private BarrierDamageResolver.Resolution? _pendingBarrierResolution;
 
     // 裁决可能跨玩家/跨 BarrierPower 实例产生嵌套伤害，所以重入锁必须按整场 CombatState 共享。
@@ -65,12 +64,13 @@ public class BarrierPower : CustomPowerModel
     // 可以被真实伤害和伤害预览安全地重复调用
     // ==========================================
     public override decimal ModifyHpLostBeforeOstyLate(
-        Creature target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+        Creature target, decimal amount, ValueProp props, Creature? dealer,
+#if STS2_BETA
+        CardModel? cardSource, DamagePreviewTiming timing)
+#else
+        CardModel? cardSource)
+#endif
     {
-        // 每次新的计算都先清掉上一份缓存。
-        // Forecast 留下的缓存不能污染后续真实伤害。
-        _pendingBarrierResolution = null;
-
         var owner = Owner;
         if (owner == null || target != owner)
             return amount;
@@ -83,11 +83,12 @@ public class BarrierPower : CustomPowerModel
             dealer,
             IsResolvingJudgement);
 
-        if (!resolution.Absorbed)
-            return amount;
-
-        // 这里只缓存，绝不 SetAmount / 播 VFX / 登记裁决。
-        _pendingBarrierResolution = resolution;
+#if STS2_BETA
+        // v0.115 预览和实战共用计算入口。预览不能覆盖正在结算的伤害。
+        if (timing != DamagePreviewTiming.None)
+            return resolution.RemainingHpLoss;
+#endif
+        _pendingBarrierResolution = resolution.Absorbed ? resolution : null;
 
         return resolution.RemainingHpLoss;
     }
@@ -107,7 +108,7 @@ public class BarrierPower : CustomPowerModel
         _pendingBarrierResolution = null;
 
         var owner = Owner;
-        if (owner == null || !resolution.Absorbed)
+        if (owner == null)
             return Task.CompletedTask;
 
         if (resolution.BarrierConsumed > 0)
@@ -126,14 +127,13 @@ public class BarrierPower : CustomPowerModel
         }
 
         PlayBarrierHitEffects(owner);
-
         return Task.CompletedTask;
     }
 
     private static void PlayBarrierHitEffects(Creature owner)
     {
         BarrierVfxController.PlayHit(owner);
-        SfxCmd.Play("event:/sfx/block_hit");
+        AudioManager.PlayGameSfx("event:/sfx/block_hit");
 
         Node? vfxContainer = owner.GetVfxContainer();
         if (vfxContainer != null)

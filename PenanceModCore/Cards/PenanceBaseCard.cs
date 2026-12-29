@@ -26,8 +26,8 @@ public abstract class PenanceBaseCard : CustomCardModel
     // 自动获取卡图路径
     public override string PortraitPath => $"res://PenanceMod/images/cards/{GetType().Name}.png";
 
-    public string WolfCurseSfx => "res://PenanceMod/scenes/audio/trigger_wolfcurse.wav";
-    public string OWWWWWW => "res://PenanceMod/scenes/audio/OWWWW.wav";
+    public string WolfCurseSfx => AudioManager.WolfHowl;
+    public string OWWWWWW => AudioManager.RareWolfHowl;
 
     public PenanceBaseCard(int energyCost, CardType type, CardRarity rarity, TargetType targetType, bool shouldShowInCardLibrary) 
         : base(energyCost, type, rarity, targetType, shouldShowInCardLibrary)

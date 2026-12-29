@@ -146,8 +146,7 @@ public partial class BarrierVfxController : Node
         _effect = scene.Instantiate<AnimatedSprite2D>();
         _effect.Name = "Penance_BarrierVfx";
         _effect.Set("start_visible", false);
-        // Keep the translucent shield above the body, below separate creature UI.
-        _effect.ZIndex = 1;
+        // Adding the shield last draws it over the body within the creature's own layer.
         _effectParent = visuals;
         _skin = skin;
         visuals.AddChild(_effect);

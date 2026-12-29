@@ -2,9 +2,10 @@
   "SEA_GLASS.PENANCEMOD-PENANCE_MOD.title": "苦修玻璃",
 
   "PENANCEMOD-PENANCE_BASIC_RELIC.title": "斥罪证章",
-  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "战斗开始时，获得[blue]10%[/blue]最大生命值的屏障和[blue]1[/blue]点裁决，并获得所有已储存的屏障。\n{healingRule}\n战斗结束时，将剩余屏障的[blue]10%[/blue]转化为生命回复。",
+  "PENANCEMOD-PENANCE_BASIC_RELIC.description": "战斗开始时，获得[blue]10%[/blue]最大生命值的屏障和[blue]1[/blue]点裁决，并获得所有已储存的屏障。{killRule}\n{healingRule}\n战斗结束时，将剩余屏障的[blue]10%[/blue]转化为生命回复。",
   "PENANCEMOD-PENANCE_BASIC_RELIC.flavor": "在荆棘之上前行，开辟以前未有之路。",
   "PENANCEMOD-PENANCE_BASIC_RELIC.short_description": "战斗开始获得屏障、裁决及已储存屏障。药水与休息的治疗通常转为屏障。战斗结束按剩余屏障比例回血。（进入游戏查看更多）",
+  "PENANCEMOD-PENANCE_KILL_STORAGE": "战斗中每击杀一个敌人，将[blue]{percent}%[/blue]最大生命值的[gold]屏障[/gold]存入遗物。",
   "PENANCEMOD-PENANCE_HEALING.conversion": "来自[gold]药水[/gold]与[gold]休息[/gold]的治疗会转化为等量[gold]屏障[/gold]（非战斗时会储存）。",
   "PENANCEMOD-PENANCE_HEALING.normal": "苦修之章允许你从[gold]药水[/gold]与[gold]休息[/gold]中正常恢复生命值。",
 
@@ -58,7 +59,7 @@
 
   "PENANCEMOD-THORNY_ROAD.title": "通往未来的荆棘之路",
   "PENANCEMOD-THORNY_ROAD.flavor": "它时刻刺痛着你，提醒着你正义的重量。",
-  "PENANCEMOD-THORNY_ROAD.description": "战斗开始时，获得[blue]30%[/blue]最大生命值的[gold]屏障[/gold]和[blue]3[/blue]层[gold]裁决[/gold]，并获得所有已储存的屏障。\n战斗中每击杀一个敌人，将[blue]10%[/blue]最大生命值的[gold]屏障[/gold]存入遗物。\n{healingRule}\n战斗结束时，将剩余[gold]屏障[/gold]的[blue]10%[/blue]转化为生命值。",
+  "PENANCEMOD-THORNY_ROAD.description": "战斗开始时，获得[blue]30%[/blue]最大生命值的[gold]屏障[/gold]和[blue]3[/blue]层[gold]裁决[/gold]，并获得所有已储存的屏障。{killRule}\n{healingRule}\n战斗结束时，将剩余[gold]屏障[/gold]的[blue]10%[/blue]转化为生命值。",
 
   "PENANCEMOD-THORN_AURA_TRIGGER.title": "荆棘环身触发器",
   "PENANCEMOD-THORN_AURA_TRIGGER.description": "在你的出牌阶段，右击此遗物触发[gold]荆棘环身[/gold]。消耗一半层数，至少消耗[blue]1[/blue]层。",
@@ -76,6 +77,7 @@
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.3": "荆棘环身触发后减少50%层数。获得荆棘环身触发器，右击可主动触发，至少消耗1层。",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.4": "自动释放狼群诅咒时，失去1点能量，然后将一张随机的狼群诅咒置入你的弃牌堆。",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.5": "获得裁决触发器。右击它存入当前裁决的10%（向上取整），为下次攻击增加等量伤害。",
+  "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.option.description.6": "初始最大生命值降低30%。强化初始遗物：每击杀一个敌人，将当前最大生命值的10%作为屏障存入遗物，下场战斗开始时获得。升级为先古遗物后，储存比例提高至20%。",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.title": "排练日",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1.card.description": "这不仅仅是一次排练，这是我的人生。",
   "PENANCEMOD-CHAPTER_OF_PENANCE.challenge.preset.description.1": "【排练日】\n替换卡牌：打击 ×5、防御 ×3 为 庭审预演 ×20",

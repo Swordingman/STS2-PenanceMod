@@ -89,8 +89,7 @@
   "PENANCEMOD-FINALE_CATASTROPHE.description": "造成{Finale-Hits:diff()}点伤害，随机分配给场上的所有单位（包括你自己）。{IfUpgraded:show:现在有更高的概率命中敌人！|}",
 
   "PENANCEMOD-FINAL_VERDICT.title": "终审判决",
-  "PENANCEMOD-FINAL_VERDICT.description": "造成{Damage:diff()}点伤害（受[gold]裁决[/gold]加成）。{DynamicJudgeText}\n如果此牌击杀了非爪牙敌人，获得{Verdict-MaxHp:diff()}点最大生命值。",
-  "PENANCEMOD-FINAL_VERDICT.extended_description": "\n[purple]（当前获得{amount}点额外加成。）[/purple]",
+  "PENANCEMOD-FINAL_VERDICT.description": "造成{CalculatedDamage:diff()}点伤害。\n你每有1层[gold]裁决[/gold]，伤害增加1点。\n[gold]斩杀[/gold]时，永久获得{MaxHp:diff()}点最大生命值。",
 
   "PENANCEMOD-FLAIL_SMASH.title": "一锤定音",
   "PENANCEMOD-FLAIL_SMASH.description": "造成{Damage:diff()}点伤害，并给予目标1层[gold]止戈[/gold]。",
@@ -111,8 +110,7 @@
   "PENANCEMOD-GUILTY_AS_CHARGED.description": "移除目标的所有[gold]格挡[/gold]。\n造成{CalculatedDamage:diff()}点伤害。\n(你的所有牌堆中每有一张[gold]诅咒[/gold]牌，此牌伤害额外+{ExtraDamage:diff()})",
 
   "PENANCEMOD-HOUR_OF_RECKONING.title": "清算时刻",
-  "PENANCEMOD-HOUR_OF_RECKONING.description": "造成{Damage:diff()}点伤害。{DynamicHpLostText}\n本场战斗你每失去1点生命值，伤害增加1点。",
-  "PENANCEMOD-HOUR_OF_RECKONING.extended_description": "\n[purple]（当前额外增加{amount}点伤害。）[/purple]",
+  "PENANCEMOD-HOUR_OF_RECKONING.description": "造成{CalculatedDamage:diff()}点伤害。\n本场战斗你每失去1点生命值，伤害增加1点。",
 
   "PENANCEMOD-IMMEDIATE_EXECUTION.title": "即刻行刑",
   "PENANCEMOD-IMMEDIATE_EXECUTION.description": "获得{Execution-Judge:diff()}点[gold]裁决[/gold]。\n造成等同于[gold]裁决[/gold]的伤害。",
@@ -124,8 +122,7 @@
   "PENANCEMOD-IRONCLAD_DOCTRINE.description": "在你的回合开始时，[gold]消耗[/gold]{Doctrine-Cost:diff()}点[gold]屏障[/gold]，恢复3点生命值。",
 
   "PENANCEMOD-JOINT_LIABILITY.title": "连带责任",
-  "PENANCEMOD-JOINT_LIABILITY.description": "对所有敌人造成{Damage:diff()}点伤害。{DynamicJudgeText}\n你每有一层[gold]裁决[/gold]，伤害增加1点。",
-  "PENANCEMOD-JOINT_LIABILITY.extended_description": "\n[purple]（当前额外增加{amount}点伤害。）[/purple]",
+  "PENANCEMOD-JOINT_LIABILITY.description": "对所有敌人造成{CalculatedDamage:diff()}点伤害。\n你每有一层[gold]裁决[/gold]，伤害增加1点。",
 
   "PENANCEMOD-JUDGEMENT_BACKLASH.title": "裁决反冲",
   "PENANCEMOD-JUDGEMENT_BACKLASH.description": "造成{Damage:diff()}点伤害。你每拥有3层[gold]裁决[/gold]，额外触发一次。",

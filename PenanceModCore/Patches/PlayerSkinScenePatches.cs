@@ -48,70 +48,6 @@ internal static class PlayerSkinSceneHelper
 
         return NodeFactory<NCreatureVisuals>.CreateFromScene(path);
     }
-
-    public static void PlayMerchantLoop(Node root)
-    {
-        Node? spineSprite = FindSpineSprite(root);
-
-        if (spineSprite == null)
-        {
-            GD.PushWarning(
-                "[PenanceMod Skin] 商店模型中没有找到 SpineSprite。");
-
-            return;
-        }
-
-        try
-        {
-            var sprite = new MegaSprite(spineSprite);
-            var animationState = sprite.GetAnimationState();
-
-#if STS2_BETA
-            animationState.SetAnimation("relaxed_loop", true);
-#else
-            animationState.SetAnimation("relaxed_loop", true);
-            using MegaTrackEntry? entry = animationState.GetCurrent(0);
-
-            if (entry != null)
-            {
-                float animationEnd = entry.GetAnimationEnd();
-
-                if (animationEnd > 0f)
-                {
-                    entry.SetTrackTime(
-                        animationEnd * Rng.Chaotic.NextFloat());
-                }
-            }
-#endif
-
-            GD.Print(
-                "[PenanceMod Skin] 已播放真实商店动画 relaxed_loop。");
-        }
-        catch (Exception e)
-        {
-            GD.PushWarning(
-                $"[PenanceMod Skin] 播放真实商店动画失败：{e.Message}");
-        }
-    }
-
-    private static Node? FindSpineSprite(Node root)
-    {
-        Queue<Node> nodes = new();
-        nodes.Enqueue(root);
-
-        while (nodes.Count > 0)
-        {
-            Node current = nodes.Dequeue();
-
-            if (current.GetClass() == "SpineSprite")
-                return current;
-
-            foreach (Node child in current.GetChildren())
-                nodes.Enqueue(child);
-        }
-
-        return null;
-    }
 }
 
 internal static class FakeMerchantAnimationHelper
@@ -295,9 +231,7 @@ internal static class MerchantPlayerSkinPatch
             int skinIndex = PlayerSkinSceneHelper.GetSkin(player);
             string skinPath = PenanceCharacter.GetMerchantAnimPath(skinIndex);
             GD.Print($"[PenanceMod Skin] 商店模型：NetId={player.NetId}, Skin={skinIndex}, Path={skinPath}");
-            var character = NodeFactory<NMerchantCharacter>.CreateFromScene(skinPath);
-            character.Ready += () => PlayerSkinSceneHelper.PlayMerchantLoop(character);
-            return character;
+            return cache.GetScene(skinPath).Instantiate<NMerchantCharacter>();
         }
 
         string path = player.Character.MerchantAnimPath;
